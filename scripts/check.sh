@@ -1,8 +1,8 @@
 #!/bin/bash
 # The workshop pass CI runs on Node 14, the Node of a Volumio 3 player: every
 # script parses, every JSON file parses, every JavaScript file parses,
-# Volumio's test suite passes, the overlay's version is built on the version
-# of Volumio's folder, the alsa-lib payload a zip carries is the pinned shim
+# the plugin's test suite passes, the overlay's version is built on the version
+# of the plugin's folder, the alsa-lib payload a zip carries is the pinned shim
 # release, and the overlay is compared with the files of soloist_connect/ it
 # replaces so drift is visible. Run it before a commit:
 #
@@ -24,18 +24,18 @@ for f in soloist_connect/package.json soloist_connect/UIConfig.json soloist_conn
   node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$f"
 done
 
-# Fatal: the overlay's version is <Volumio's version>-buster.<n>, so a build
-# always says which version of Volumio's plugin it is made from.
+# Fatal: the overlay's version is <plugin version>-buster.<n>, so a build
+# always says which version of the plugin it is made from.
 echo "check: version"
 field() { node -p "JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8'))$2" "$1"; }
 UPSTREAM_VERSION=$(field "$ROOT/soloist_connect/package.json" .version)
 VERSION=$(field "$ROOT/buster/plugin/package.json" .version)
 N=${VERSION#"$UPSTREAM_VERSION-buster."}
 if [ "$N" = "$VERSION" ] || ! [[ "$N" =~ ^[1-9][0-9]*$ ]]; then
-  echo "  buster/plugin/package.json is $VERSION; on Volumio's $UPSTREAM_VERSION it is $UPSTREAM_VERSION-buster.<n>" >&2
+  echo "  buster/plugin/package.json is $VERSION; on plugin $UPSTREAM_VERSION it is $UPSTREAM_VERSION-buster.<n>" >&2
   exit 1
 fi
-echo "  $VERSION on Volumio's $UPSTREAM_VERSION"
+echo "  $VERSION on plugin $UPSTREAM_VERSION"
 
 # Fatal: the payload a zip carries is the shim release the pin names, by
 # digest, and the SOURCE.md it carries states that version.

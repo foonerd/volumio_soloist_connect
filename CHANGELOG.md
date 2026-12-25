@@ -2,13 +2,13 @@
 
 The changes of the Volumio 3 (buster) build of Spotify Soloist Connect. The format follows Keep a Changelog.
 
-A version is `<Volumio's version>-buster.<n>`: the version of Volumio's plugin the build is made from, then the build number of this line. What changed in Volumio's plugin between two of its versions is in Volumio's own repository, named in `UPSTREAM`; the entries here say which version a build moved to and what this line changed around it.
+A version is `<plugin version>-buster.<n>`: the version of the plugin the build is made from, then the number of the Volumio 3 build made from it. What changed in the plugin from 0.9.12 on is in Volumio's repository, named in `UPSTREAM`; the entries here say which version a build moved to and what the build changed around it.
 
-The entries up to 0.9.11 are the plugin's history from before the Volumio 3 build had its own repository, when each version from 0.9.3 on was also assembled as a Volumio 3 build with the same number.
+The entries up to 0.9.11 are the plugin's own changelog, from the first working builds to the last version before Volumio took over its maintenance. Each version from 0.9.3 on was also assembled as a Volumio 3 build with the same number.
 
 ## [0.9.11-buster.1] - unreleased
 
-- **The Volumio 3 build has its own repository and its own version numbers.** It is assembled here from Volumio's plugin folder with the Volumio 3 files laid over it, and its zip is `soloist_connect-<version>.zip`. The plugin is unchanged from 0.9.11 and carries the same Pulse shim, 0.2.13. The links in the package point to this repository, and to the shim's repository for the library.
+- **The Volumio 3 build has its own repository and its own version numbers.** It is assembled here from the plugin's folder with the Volumio 3 files laid over it, and its zip is `soloist_connect-<version>.zip`. The plugin is unchanged from 0.9.11 and carries the same Pulse shim, 0.2.13. The links in the package point to this repository, and to the shim's repository for the library.
 
 ## [0.9.11] - 2026-11-19
 

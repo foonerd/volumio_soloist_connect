@@ -16,9 +16,9 @@
 # buster/plugin/alsa-lib/ laid over it, as scripts/package.sh assembles it.
 # The pin is the file RELEASE in that folder: the tag on the first line, then
 # the digest of each archive and of each payload file. soloist_connect/ is
-# Volumio's folder and is never written here, so a pin made in this
+# the plugin's folder and is never written here, so a pin made in this
 # repository goes into the overlay and replaces the one that came with
-# Volumio's folder.
+# that folder.
 #
 # pin      downloads one release's archives, checks them against its
 #          SHA256SUMS, unpacks them into buster/plugin/alsa-lib/<arch>/ and
@@ -51,7 +51,7 @@ trap 'rm -rf ${SHIPPED:+"$SHIPPED"} ${TMP:+"$TMP"}' EXIT
 
 die() { echo "shim-release: $*" >&2; exit 1; }
 
-# The alsa-lib/ a zip carries, assembled in a temporary directory: Volumio's
+# The alsa-lib/ a zip carries, assembled in a temporary directory: the plugin's
 # folder first, the overlay over it.
 assemble() {
   local t

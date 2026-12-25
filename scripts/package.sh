@@ -4,9 +4,9 @@
 #
 #   scripts/package.sh [--shim <dir>]
 #
-# The zip is soloist_connect/, Volumio's plugin folder at the commit UPSTREAM
+# The zip is soloist_connect/, the plugin's folder at the commit UPSTREAM
 # names, with buster/plugin/ laid over it. The version is the overlay's:
-# <Volumio's version>-buster.<n>, where Volumio's version is the one
+# <plugin version>-buster.<n>, where the plugin version is the one
 # soloist_connect/package.json carries. Any other form stops the build here.
 #
 # --shim <dir>: the shim payload fetched from the release the pin names,
@@ -57,7 +57,7 @@ VERSION=$(field "$STAGE/package.json" .version)
 
 N=${VERSION#"$UPSTREAM_VERSION-buster."}
 if [ "$N" = "$VERSION" ] || ! [[ "$N" =~ ^[1-9][0-9]*$ ]]; then
-  echo "package: buster/plugin/package.json carries $VERSION; on Volumio's $UPSTREAM_VERSION the version is $UPSTREAM_VERSION-buster.<n>" >&2
+  echo "package: buster/plugin/package.json carries $VERSION; on plugin $UPSTREAM_VERSION the version is $UPSTREAM_VERSION-buster.<n>" >&2
   exit 1
 fi
 

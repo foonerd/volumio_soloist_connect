@@ -36,7 +36,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      # SC2034, an unused variable in setup-glibc.sh of Volumio's folder; that
+      # SC2034, an unused variable in setup-glibc.sh of the plugin's folder; that
       # folder is not changed here.
       - run: shellcheck -S warning -e SC2034 soloist_connect/*.sh
       - run: shellcheck -S warning buster/plugin/*.sh scripts/*.sh
@@ -79,8 +79,8 @@ jobs:
           scripts/release-notes.sh "$version" > dist/notes.md
           [ -s dist/notes.md ] || echo "Spotify Soloist Connect for Volumio 3, $version" > dist/notes.md
           {
-            printf '\n`%s` is the Volumio 3 build: best effort, offered as-is and tested by the community. It is installed from this page, not from the plugin store; the README has the steps.\n' "soloist_connect-$version.zip"
-            printf '\nIt is made from the plugin folder Volumio maintains, at commit `%s`, and carries the Pulse shim from release `%s` of foonerd/alsa_soloist_connect.\n' \
+            printf '\n`%s` is the Volumio 3 build: best effort, offered as-is, with no schedule and no support. It is installed from this page, not from the plugin store; the README has the steps.\n' "soloist_connect-$version.zip"
+            printf '\nIt is made from the plugin at commit `%s` of volumio/volumio-plugins-sources-bookworm, and carries the Pulse shim from release `%s` of foonerd/alsa_soloist_connect.\n' \
               "$(awk '$1 == "commit:" { print $2 }' UPSTREAM)" \
               "$(unzip -p "dist/soloist_connect-$version.zip" alsa-lib/RELEASE | head -n 1)"
             printf '\n'

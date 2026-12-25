@@ -1,7 +1,7 @@
 # Spotify Soloist Connect, Volumio 3 build
 
-> **Best effort.** This is the Volumio 3 (Debian Buster) build of the plugin: the plugin as Volumio maintains it, with the install side replaced for a Volumio 3 player, offered as-is.
-> It is not in the plugin store; it is installed from the GitHub release. The author has no Volumio 3 device: it is tested by the community, and reports on the forum thread are what shape the next build.
+> **Best effort.** This is the Volumio 3 (Debian Buster) build of the plugin: the plugin with the install side replaced for a Volumio 3 player. It is offered as-is, with no schedule and no support.
+> It is not in the plugin store and is not Volumio's; it is installed from the GitHub release. Testing is by the community.
 
 Turns a Volumio 3 device into a Spotify Connect endpoint using Spotify Soloist.
 
@@ -26,7 +26,7 @@ You also need the device to reach Spotify's CDN, because the Soloist binary is d
 
 ## Setup
 
-1. Download `soloist_connect-<version>.zip` from the [releases page](https://github.com/foonerd/volumio_soloist_connect/releases). A version reads like `0.9.11-buster.1`: the version of Volumio's plugin the build is made from, then the build number of this line. On the player:
+1. Download `soloist_connect-<version>.zip` from the [releases page](https://github.com/foonerd/volumio_soloist_connect/releases). A version reads like `0.9.11-buster.1`: the version of the plugin the build is made from, then the number of the Volumio 3 build made from it. On the player:
 
    ```
    mkdir -p /home/volumio/soloist_connect

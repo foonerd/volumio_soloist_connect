@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 
-# One zip comes out of this repository: soloist_connect/, Volumio's plugin
+# One zip comes out of this repository: soloist_connect/, the plugin's
 # folder at the commit UPSTREAM names, with buster/plugin/ laid over it, for
 # Volumio 3. The check runs on Node 14, the Node of a Volumio 3 player; the
 # shell lint runs on the bare runner; package.sh zips the tree as git holds
@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      # SC2034, an unused variable in setup-glibc.sh of Volumio's folder; that
+      # SC2034, an unused variable in setup-glibc.sh of the plugin's folder; that
       # folder is not changed here.
       - run: shellcheck -S warning -e SC2034 soloist_connect/*.sh
       - run: shellcheck -S warning buster/plugin/*.sh scripts/*.sh

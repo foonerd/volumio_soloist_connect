@@ -13,7 +13,7 @@ The files of this repository outside `soloist_connect/` are MIT, Copyright (c) 2
 ### Spotify Soloist Connect, the Volumio plugin
 
 - Upstream: the `soloist_connect` folder of https://github.com/volumio/volumio-plugins-sources-bookworm, at the commit named in [UPSTREAM](UPSTREAM)
-- Licence: MIT, see [`soloist_connect/LICENSE`](soloist_connect/LICENSE)
+- Licence: MIT, Copyright (c) 2026 Just a nerd, see [`soloist_connect/LICENSE`](soloist_connect/LICENSE)
 - Where: [`soloist_connect/`](soloist_connect/), unchanged
 
 ### Pulse shim
