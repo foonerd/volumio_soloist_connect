@@ -1,6 +1,6 @@
 {
   "name": "soloist_connect",
-  "version": "0.9.11",
+  "version": "0.9.11-buster.1",
   "description": "Spotify Connect on Volumio 3 via Spotify Soloist, playing through pcm.volumio (ALSA, no Pulse). Best effort build.",
   "main": "index.js",
   "scripts": {
@@ -8,7 +8,7 @@
   },
   "author": "Just a Nerd",
   "license": "MIT",
-  "repository": "https://github.com/foonerd/alsa_soloist_connect",
+  "repository": "https://github.com/foonerd/volumio_soloist_connect",
   "volumio_info": {
     "prettyName": "Spotify Soloist Connect",
     "plugin_type": "music_service",
@@ -19,8 +19,8 @@
     "os": [
       "buster"
     ],
-    "details": "Best effort build for Volumio 3, offered as-is and tested by the community. Turns Volumio 3 into a Spotify Connect device using Spotify Soloist. Audio goes through pcm.volumio via an in-tree Pulse shim (0.2.13), with no PulseAudio or PipeWire. Requires your own Soloist API key from the Spotify for Developers dashboard. Unofficial and not affiliated with Spotify AB. The Soloist binary is downloaded from Spotify at install time and is not bundled. Installed from the GitHub release, not from the plugin store.",
-    "changelog": "0.9.11: Next keeps the Volumio playlist in queue mode. The pause from the row just stopped is no longer taken as another session."
+    "details": "Best effort build for Volumio 3, offered as-is and tested by the community. Turns Volumio 3 into a Spotify Connect device using Spotify Soloist. Audio goes through pcm.volumio via its own Pulse shim (0.2.13), with no PulseAudio or PipeWire. Requires your own Soloist API key from the Spotify for Developers dashboard. Unofficial and not affiliated with Spotify AB. The Soloist binary is downloaded from Spotify at install time and is not bundled. Installed from the GitHub release, not from the plugin store.",
+    "changelog": "0.9.11-buster.1: The Volumio 3 build has its own repository and its own version numbers. The plugin is unchanged from 0.9.11."
   },
   "engines": {
     "node": ">=14 <20",

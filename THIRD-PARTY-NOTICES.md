@@ -4,24 +4,27 @@ This project aggregates third-party components.
 It does not relicense, override or replace any of their terms.
 Each component below keeps its own licence, and those terms govern that component.
 
-The project's own code is MIT, Copyright (c) 2026 Just a nerd. See [LICENSE](LICENSE).
-That includes the Pulse shim in [`shim/`](shim/) and the shipped
-`libpulse.so.0` under `soloist_connect/alsa-lib/`.
+The files of this repository outside `soloist_connect/` are MIT, Copyright (c) 2026 Just a nerd. See [LICENSE](LICENSE).
 
 ---
 
 ## Redistributed in this repository and in the plugin package
 
-### PulseAudio public headers
+### Spotify Soloist Connect, the Volumio plugin
 
-- Upstream: https://www.freedesktop.org/wiki/Software/PulseAudio/
-- Licence: LGPL-2.1-or-later
-- Copyright 2004-2006 Lennart Poettering; Copyright 2006 Pierre Ossman for Cendio AB
-- Where: [`shim/include/pulse/`](shim/include/pulse/), used at build time only
+- Upstream: the `soloist_connect` folder of https://github.com/volumio/volumio-plugins-sources-bookworm, at the commit named in [UPSTREAM](UPSTREAM)
+- Licence: MIT, see [`soloist_connect/LICENSE`](soloist_connect/LICENSE)
+- Where: [`soloist_connect/`](soloist_connect/), unchanged
+
+### Pulse shim
+
+- Upstream: https://github.com/foonerd/alsa_soloist_connect, the release named in `alsa-lib/RELEASE`
+- Licence: MIT, Copyright (c) 2026 Just a nerd
+- Where: `alsa-lib/<arch>/libpulse.so.0` in the plugin package, as a compiled library
 
 The shim is an independent implementation of the PulseAudio client symbols
-Soloist looks up. No PulseAudio library code is redistributed. The shipped
-`libpulse.so.0` is this project's MIT code.
+Soloist looks up. No PulseAudio library code is redistributed. The PulseAudio
+public headers it is compiled against are in the shim's repository, not here.
 
 ---
 
@@ -34,7 +37,7 @@ Soloist looks up. No PulseAudio library code is redistributed. The shipped
 
 The Soloist binary is **not** contained in this repository and **not** contained
 in the plugin package.
-`soloist_connect/download-soloist.sh` fetches it from Spotify's official CDN on
+`download-soloist.sh` fetches it from Spotify's official CDN on
 the device at install time, and the manual update button refetches it, then offers a reboot countdown.
 This is deliberate: Spotify's documentation states that Soloist archives and
 binaries must not be redistributed, and that users should be linked to the
@@ -51,9 +54,9 @@ Keys must not be shared or redistributed.
 
 ### glibc sideload
 
-On Debian Bookworm the system glibc is 2.36 and Soloist requires 2.38 or newer.
-`soloist_connect/setup-glibc.sh` downloads `libc6`, `libgcc-s1`, `libstdc++6`
-and `libatomic1` from the official Debian archive at install time and unpacks
+On Debian Buster the system glibc is 2.28 and Soloist requires 2.38 or newer.
+`setup-glibc.sh` downloads `libc6`, `libgcc-s1`, `libstdc++6`, `libatomic1`
+and `patchelf` from the official Debian archive at install time and unpacks
 them into a private sysroot under `/data/soloist/sysroot`.
 Nothing from Debian is redistributed in this repository.
 The system glibc is not modified.

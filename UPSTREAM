@@ -1,0 +1,3 @@
+repository: https://github.com/volumio/volumio-plugins-sources-bookworm
+path: soloist_connect
+commit: 092219c49b34524e6e98a294a7b5d26b7b539301

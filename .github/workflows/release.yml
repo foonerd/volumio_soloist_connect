@@ -1,10 +1,9 @@
 name: release
 
-# A tag builds the release: the checks on both Nodes, the shell lint, both
-# plugin zips with the shim payload fetched from the pinned shim release,
-# then one GitHub release, a draft, carrying both zips with their digests
-# and the notes from the changelog. Run by hand it builds everything and
-# publishes nothing.
+# A tag builds the release: the check on Node 14, the shell lint, the zip
+# with the shim payload fetched from the pinned shim release, then one GitHub
+# release, a draft, carrying the zip with its digest and the notes from the
+# changelog. Run by hand it builds everything and publishes nothing.
 on:
   push:
     tags: ["v*"]
@@ -15,27 +14,21 @@ permissions:
 
 jobs:
   check:
-    name: node ${{ matrix.node }} check and tests
+    name: node 14 check and tests
     runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [14, 20]
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node }}
-      - name: The tag names the version both trees carry
+          node-version: 14
+      - name: The tag names the version the overlay carries
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
-          version=$(node -p 'require("./soloist_connect/package.json").version')
-          [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "the tag is $GITHUB_REF_NAME, soloist_connect/package.json carries $version" >&2; exit 1; }
-          buster=$(node -p 'require("./buster/plugin/package.json").version')
-          [ "$buster" = "$version" ] || { echo "buster/plugin/package.json carries $buster, not $version" >&2; exit 1; }
-          grep -q "^## \[$version\]" CHANGELOG.md || { echo "CHANGELOG.md has no section for $version" >&2; exit 1; }
+          version=$(node -p 'require("./buster/plugin/package.json").version')
+          [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "the tag is $GITHUB_REF_NAME, buster/plugin/package.json carries $version" >&2; exit 1; }
+          grep -qF "## [$version]" CHANGELOG.md || { echo "CHANGELOG.md has no section for $version" >&2; exit 1; }
       - run: scripts/check.sh
 
   shell:
@@ -43,28 +36,24 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      # SC2034, an unused variable in the main tree's setup-glibc.sh, predates
-      # this lint; the main tree is not changed for a lint.
+      # SC2034, an unused variable in setup-glibc.sh of Volumio's folder; that
+      # folder is not changed here.
       - run: shellcheck -S warning -e SC2034 soloist_connect/*.sh
       - run: shellcheck -S warning buster/plugin/*.sh scripts/*.sh
 
   package:
-    name: ${{ matrix.target }} zip
+    name: zip
     runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        target: [bookworm, buster]
     steps:
       - uses: actions/checkout@v7
       - run: scripts/shim-release.sh fetch dist/shim
-      - run: scripts/package.sh ${{ matrix.target }} --shim dist/shim
+      - run: scripts/package.sh --shim dist/shim
       - name: The zip carries no modules, lockfile or nested zip
         run: |
           unzip -Z1 dist/soloist_connect-*.zip | tee /dev/stderr | ( ! grep -E 'node_modules/|package-lock\.json|\.zip$' )
       - uses: actions/upload-artifact@v7
         with:
-          name: plugin-${{ matrix.target }}
+          name: plugin
           path: dist/*.zip
           if-no-files-found: error
 
@@ -79,25 +68,27 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
-          pattern: plugin-*
-          merge-multiple: true
+          name: plugin
           path: dist
-      - name: Every asset's digest in SHA256SUMS
+      - name: The asset's digest in SHA256SUMS
         run: |
           (cd dist && sha256sum soloist_connect-*.zip > SHA256SUMS && cat SHA256SUMS)
       - name: Release notes from the changelog, with the sponsorship footer
         run: |
           version="${GITHUB_REF_NAME#v}"
           scripts/release-notes.sh "$version" > dist/notes.md
-          [ -s dist/notes.md ] || echo "Spotify Soloist Connect $version" > dist/notes.md
-          printf '\n%s\n' "\`soloist_connect-$version.zip\` is the Volumio 4 plugin. \`soloist_connect-$version-buster.zip\` is the best effort Volumio 3 build, offered as-is and tested by the community; see buster/README.md in the repository." >> dist/notes.md
-          printf '\nBoth zips carry the Pulse shim from release `%s`.\n' "$(head -n 1 soloist_connect/alsa-lib/RELEASE)" >> dist/notes.md
-          printf '\n' >> dist/notes.md
-          cat .github/release-footer.md >> dist/notes.md
-      # Created as a draft: nobody but the maintainer sees it until the
-      # device checks have passed. It is then published by hand, as a
-      # pre-release that a player asked for by version gets, or as the
-      # latest (gh release edit <tag> --draft=false [--prerelease=false --latest]).
+          [ -s dist/notes.md ] || echo "Spotify Soloist Connect for Volumio 3, $version" > dist/notes.md
+          {
+            printf '\n`%s` is the Volumio 3 build: best effort, offered as-is and tested by the community. It is installed from this page, not from the plugin store; the README has the steps.\n' "soloist_connect-$version.zip"
+            printf '\nIt is made from the plugin folder Volumio maintains, at commit `%s`, and carries the Pulse shim from release `%s` of foonerd/alsa_soloist_connect.\n' \
+              "$(awk '$1 == "commit:" { print $2 }' UPSTREAM)" \
+              "$(unzip -p "dist/soloist_connect-$version.zip" alsa-lib/RELEASE | head -n 1)"
+            printf '\n'
+            cat .github/release-footer.md
+          } >> dist/notes.md
+      # Created as a draft: nobody but the maintainer sees it until it has
+      # been looked at. It is then published by hand, as a pre-release
+      # (gh release edit <tag> --draft=false).
       - uses: softprops/action-gh-release@v3
         with:
           draft: true

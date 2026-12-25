@@ -30,9 +30,9 @@ echo "Detected userspace $APULSE_ARCH (uname=$(uname -m))"
 APULSE_SRC="$PLUGIN_DIR/alsa-lib/$APULSE_ARCH"
 if [ ! -f "$APULSE_SRC/libpulse.so.0" ]; then
   echo "ERROR: Pulse shim for $APULSE_ARCH is not in the plugin package."
-  echo "Build it on the development host:"
-  echo "  cd alsa_soloist_connect && ./build-matrix.sh"
-  echo "  cp -a out/$APULSE_ARCH/. soloist_connect/alsa-lib/$APULSE_ARCH/"
+  echo "The package was built without it. In the source repository it comes from"
+  echo "a published shim release:"
+  echo "  scripts/shim-release.sh pin shim-v<version>"
   echo "plugininstallend"
   exit 1
 fi

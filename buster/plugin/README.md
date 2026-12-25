@@ -1,6 +1,6 @@
 # Spotify Soloist Connect, Volumio 3 build
 
-> **Best effort.** This is the Volumio 3 (Debian Buster) build of the plugin, assembled from the same source as the main plugin and offered as-is.
+> **Best effort.** This is the Volumio 3 (Debian Buster) build of the plugin: the plugin as Volumio maintains it, with the install side replaced for a Volumio 3 player, offered as-is.
 > It is not in the plugin store; it is installed from the GitHub release. The author has no Volumio 3 device: it is tested by the community, and reports on the forum thread are what shape the next build.
 
 Turns a Volumio 3 device into a Spotify Connect endpoint using Spotify Soloist.
@@ -26,12 +26,12 @@ You also need the device to reach Spotify's CDN, because the Soloist binary is d
 
 ## Setup
 
-1. Download `soloist_connect-<version>-buster.zip` from the [releases page](https://github.com/foonerd/alsa_soloist_connect/releases). On the player:
+1. Download `soloist_connect-<version>.zip` from the [releases page](https://github.com/foonerd/volumio_soloist_connect/releases). A version reads like `0.9.11-buster.1`: the version of Volumio's plugin the build is made from, then the build number of this line. On the player:
 
    ```
    mkdir -p /home/volumio/soloist_connect
    cd /home/volumio/soloist_connect
-   miniunzip /home/volumio/soloist_connect-<version>-buster.zip
+   miniunzip /home/volumio/soloist_connect-<version>.zip
    volumio plugin install
    ```
 
@@ -255,7 +255,7 @@ Say in the report that this is the Volumio 3 build.
 ## Licence and attribution
 
 This plugin is MIT licensed. See [LICENSE](LICENSE).
-The Pulse shim that plays through `pcm.volumio` is this project's own code, shipped as `alsa-lib/<arch>/libpulse.so.0`.
+The Pulse shim that plays through `pcm.volumio` is MIT licensed code from https://github.com/foonerd/alsa_soloist_connect, shipped as `alsa-lib/<arch>/libpulse.so.0`.
 
 Using Spotify Soloist means accepting the [Spotify Terms and Conditions of Use](https://www.spotify.com/legal/end-user-agreement/).
 Soloist is proprietary Spotify software and is downloaded from Spotify, not supplied by this plugin.
@@ -270,7 +270,7 @@ These marks are used descriptively only.
 ## Source and support
 
 Source, build system and full third-party notices:
-https://github.com/foonerd/alsa_soloist_connect
+https://github.com/foonerd/volumio_soloist_connect
 
 Report plugin problems on the forum thread, saying that it is the Volumio 3 build.
 Problems with Soloist itself, or with Spotify accounts and playback, belong with Spotify; the project repository lists where each one goes.

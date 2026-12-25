@@ -1,13 +1,14 @@
 # Pulse shim 0.2.13 (Soloist → ALSA)
 
 Purpose-driven `libpulse.so.0`. Soloist dlopens this name. The library
-implements the 48 `pa_*` symbols that binary looks up (see `shim/ABI.txt`)
-and writes FLOAT32 into `plug:volumio`. The outer plug converts to the
-slave. It is not apulse and not a Pulse server.
+implements the 48 `pa_*` symbols that binary looks up and writes FLOAT32
+into `plug:volumio`. The outer plug converts to the slave. It is not apulse
+and not a Pulse server.
 
-Library version is **0.2.13** (`shim/CMakeLists.txt`). The source is `shim/`
-in this repository; the payload here is one of its published releases,
-named in `RELEASE` next to this file.
+Library version is **0.2.13**. The source is `shim/` in
+https://github.com/foonerd/alsa_soloist_connect, where the symbol list is
+`shim/ABI.txt`; the payload here is one of that repository's published
+releases, named in `RELEASE` next to this file.
 
 ## Layout
 
@@ -20,7 +21,6 @@ Each directory contains:
 - `libpulse.so.0`
 - `SOURCE_REVISION`
 
-That list is the payload manifest in `docker/run-docker-shim.sh`.
 `libpulse-simple.so.0` and `libpulse-mainloop-glib.so.0` are not shipped:
 Soloist does not load them.
 
@@ -29,20 +29,8 @@ each of that release's archives and of each file listed above.
 
 ## Build
 
-```
-./build-matrix.sh
-```
-
-Single arch:
-
-```
-./docker/run-docker-shim.sh amd64
-```
-
-The container is Debian 12; the shim links `libasound` and libc only and
-loads into the sideloaded glibc on the player. `SOURCE_REVISION` is the git
-commit of this repository that produced the `.so`. The committed payload is
-a published release, placed here by `scripts/shim-release.sh pin <tag>`,
-which also writes `RELEASE`; a workstation build that installs here is for
-development, and the tree is pinned to a release again before it is
-committed.
+Nothing is compiled for this package. The library is built and released in
+the shim's repository, in Debian 12 containers; it links `libasound` and
+libc only and loads into the sideloaded glibc on the player.
+`SOURCE_REVISION` is the git commit of that repository that produced the
+`.so`. The payload is taken from a published release by digest.
