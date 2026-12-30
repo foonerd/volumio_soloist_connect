@@ -6,13 +6,13 @@ Each component below keeps its own licence, and those terms govern that componen
 
 The project's own code is MIT, Copyright (c) 2026 Just a nerd. See [LICENSE](LICENSE).
 That includes the shipped `libpulse.so.0` under `soloist_connect/alsa-lib/`.
-The Pulse shim source is in https://github.com/foonerd/alsa_soloist_connect.
+The Soloist ALSA shim source is in https://github.com/foonerd/alsa_soloist_connect.
 
 ---
 
 ## Redistributed in this repository and in the plugin package
 
-### Pulse shim
+### Soloist ALSA shim
 
 - Source and releases: https://github.com/foonerd/alsa_soloist_connect
 - Licence: MIT

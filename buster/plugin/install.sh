@@ -29,7 +29,7 @@ echo "Detected userspace $APULSE_ARCH (uname=$(uname -m))"
 
 APULSE_SRC="$PLUGIN_DIR/alsa-lib/$APULSE_ARCH"
 if [ ! -f "$APULSE_SRC/libpulse.so.0" ]; then
-  echo "ERROR: Pulse shim for $APULSE_ARCH is not in the plugin package."
+  echo "ERROR: Soloist ALSA shim for $APULSE_ARCH is not in the plugin package."
   echo "The package must carry alsa-lib/$APULSE_ARCH/libpulse.so.0 from the pinned shim release."
   echo "plugininstallend"
   exit 1

@@ -12,7 +12,7 @@ permissions:
 # Volumio 4 main line, and the same source with buster/plugin/ laid over it
 # for the best effort Volumio 3 build. The check runs on the Node each target
 # ships; the shell lint runs on the bare runner; package.sh zips each tree as
-# git holds it and refuses a tree that names the other target. The Pulse shim
+# git holds it and refuses a tree that names the other target. The Soloist ALSA shim
 # is not built here: each zip carries the published release the pin names,
 # fetched from foonerd/alsa_soloist_connect.
 jobs:

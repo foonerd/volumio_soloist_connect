@@ -5,7 +5,7 @@ Build system and source for the **Spotify Soloist Connect** plugin for Volumio.
 The plugin turns a Raspberry Pi or x86 Volumio device into a Spotify Connect endpoint using [Spotify Soloist](https://developer.spotify.com/documentation/soloist), with audio leaving through `pcm.volumio`.
 There is no PulseAudio daemon and no PipeWire on the device.
 
-This repository holds the plugin: the Volumio 4 main line in `soloist_connect/`, and the best effort Volumio 3 build under `buster/`. The Pulse shim is developed and released in [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect). The plugin tree carries one published shim release, named in `soloist_connect/alsa-lib/RELEASE`. The Volumio 4 plugin is in the Volumio plugin store.
+This repository holds the plugin: the Volumio 4 main line in `soloist_connect/`, and the best effort Volumio 3 build under `buster/`. The Soloist ALSA shim is developed and released in [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect). The plugin tree carries one published shim release, named in `soloist_connect/alsa-lib/RELEASE`. The Volumio 4 plugin is in the Volumio plugin store.
 
 > **Version 0.9.16.** Install from the Volumio plugin store: **Plugins → Music Services → Spotify Soloist Connect**.
 
@@ -60,7 +60,7 @@ PulseAudio is never installed, and the system glibc is never modified.
 | `soloist_connect/*.sh` | Arch detection, CDN download, glibc sideload, ELF patch, launcher, install, uninstall. |
 | `buster/` | The best effort Volumio 3 (buster) build: whole files laid over `soloist_connect/` at packaging time, and its own README. Neither build mentions the other; the versions are lock step. |
 | `scripts/package.sh`, `scripts/check.sh`, `scripts/release-notes.sh` | The release train: assemble a zip per target, the workshop pass CI runs, the notes from `CHANGELOG.md`. |
-| `scripts/shim-release.sh` | Pin a published shim release into the plugin tree, fetch it, and verify the payload. See [The Pulse shim](#the-pulse-shim). |
+| `scripts/shim-release.sh` | Pin a published shim release into the plugin tree, fetch it, and verify the payload. See [The Soloist ALSA shim](#the-pulse-shim). |
 | `.github/workflows/` | `ci.yml` on every push, `release.yml` on a `v*` tag. |
 | `THIRD-PARTY-NOTICES.md` | Full attribution for everything this project aggregates. |
 
@@ -68,7 +68,7 @@ The Soloist binary is never committed and never packaged.
 
 ---
 
-## The Pulse shim
+## The Soloist ALSA shim
 
 The plugin package must contain `alsa-lib/<arch>/libpulse.so.0` for the target architecture.
 Those libraries are not built here. They are taken from a published release of [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect): a tag `shim-v<version>` carrying `soloist-shim-<version>-<arch>.tar.gz` for `amd64`, `arm64` and `armhf`, with their digests in `SHA256SUMS`.
@@ -498,7 +498,7 @@ Please route reports to the project that can act on them.
 | Symptom | Where it belongs |
 |---|---|
 | Plugin behaviour, packaging, install, Volumio integration | [foonerd/volumio_soloist_connect](https://github.com/foonerd/volumio_soloist_connect) |
-| Pulse shim (`libpulse.so.0`) playback, xruns, stop hangs | [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect) |
+| Soloist ALSA shim (`libpulse.so.0`) playback, xruns, stop hangs | [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect) |
 | Soloist client bugs and crashes | [spotify/soloist issues](https://github.com/spotify/soloist/issues) (issue creation is currently restricted) |
 | Soloist questions, support, feature requests | the [Spotify Developer Community](https://developer.spotify.com/community) thread linked from the Soloist docs |
 | Spotify account, playback rights, Connect behaviour | Spotify support |
@@ -521,7 +521,7 @@ Summary:
 | Component | Licence | Redistributed here |
 |---|---|---|
 | This project's code | MIT | yes |
-| Pulse shim (`libpulse.so.0`) | MIT | yes, as `libpulse.so.0` under `soloist_connect/alsa-lib/`; source in [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect) |
+| Soloist ALSA shim (`libpulse.so.0`) | MIT | yes, as `libpulse.so.0` under `soloist_connect/alsa-lib/`; source in [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect) |
 | Spotify Soloist | proprietary, Spotify AB | **no**, downloaded from Spotify's CDN at install time |
 | glibc sideload packages | LGPL-2.1-or-later and Debian terms | no, downloaded from the Debian archive at install time |
 

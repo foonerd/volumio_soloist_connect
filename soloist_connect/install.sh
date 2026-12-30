@@ -11,7 +11,7 @@ PLUGIN_DIR="/data/plugins/music_service/soloist_connect"
 ARCH="$(bash "$PLUGIN_DIR/detect-arch.sh")"
 echo "Detected userspace $ARCH (uname=$(uname -m))"
 if [ ! -f "$PLUGIN_DIR/alsa-lib/$ARCH/libpulse.so.0" ]; then
-  echo "ERROR: this package has no Pulse shim for $ARCH."
+  echo "ERROR: this package has no Soloist ALSA shim for $ARCH."
   exit 1
 fi
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# The Pulse shim this repository carries, taken from the shim's release line:
+# The Soloist ALSA shim this repository carries, taken from the shim's release line:
 #
 #   scripts/shim-release.sh pin <tag>
 #   scripts/shim-release.sh fetch [dir]
