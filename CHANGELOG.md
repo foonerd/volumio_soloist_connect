@@ -5,6 +5,7 @@ All notable changes to Spotify Soloist Connect are recorded here. The format fol
 ## [0.9.16] - 2026-12-30
 
 - **Advanced can set the name Spotify shows.** Device Name is the first Advanced field, above Output Buffer. The field shows the player name from System settings. A saved change is the name Spotify shows. Clearing the field uses the player name again.
+- **The Soloist ALSA shim is 0.2.14.** Both zips carry the library of release `shim-v0.2.14` of [alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect). A track started in the Spotify app while another source holds the sound card no longer waits at buffering. The full list of changes is in the [shim's changelog](https://github.com/foonerd/alsa_soloist_connect/blob/main/shim/CHANGELOG.md).
 
 ## [0.9.15] - 2026-12-24
 
