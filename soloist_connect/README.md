@@ -58,6 +58,7 @@ Saving restarts Soloist only when something it reads at start changed: the token
 | Loudness normalization | Sound | on | Spotify's own track-to-track matching. Off leaves the original track level. Not Output Trim. Saving restarts. The engine has no official switch; the plugin writes the prefs key at spawn. |
 | Crossfade | Sound | off | Spotify's own fade between consecutive tracks. Off is a hard cut. Not Output buffer. Saving restarts. The engine has no official switch; the plugin writes the prefs keys at spawn. |
 | Crossfade time (ms) | Sound | 2000 | 1000 to 12000. Used only when Crossfade is on. Below 1000 does nothing. Saving restarts. |
+| Output Buffer (ms) | Advanced | 500 | 100 to 2000. How much audio is buffered ahead of the DAC. Saving restarts. |
 | Cache location | Advanced | Disk | **Disk** survives a reboot. **RAM** takes writes off a slow SD card, costs that much memory, and is emptied on every reboot and daemon restart. Saving restarts. |
 | Cache size (MB) | Advanced | 1024 | `0` means no limit. Other values must be 100 or more. In RAM mode the size is capped to what the board can spare. Saving restarts. |
 | Seek coalesce (ms) | Advanced | 200 | 0 to 2000. How long after the last slider move before one seek is sent. 0 sends every move. Does not restart. |
@@ -228,7 +229,7 @@ journalctl -u volumio -f | grep -i soloist
 Turn on **Verbose logging** first when investigating playback problems. Without it the audio shim is silent about what it does when ALSA reports a fault, and the log shows the symptom with nothing on either side of it. The startup line is always printed. It names the plugin, the shim, and which mode it is in:
 
 ```
-SoloistConnect: plugin=0.9.11 shim=0.2.13 rev=... userspace=armhf device=plug:volumio ... diag=1
+SoloistConnect: plugin=0.9.15 shim=0.2.13 rev=... userspace=armhf device=plug:volumio ... diag=1
 ```
 
 The journal on Volumio is held in memory and is destroyed by a reboot. Capture it before restarting:
@@ -274,10 +275,14 @@ These marks are used descriptively only.
 ## Source and support
 
 Source, build system and full third-party notices:
+https://github.com/foonerd/volumio_soloist_connect
+
+The Pulse shim source and its releases:
 https://github.com/foonerd/alsa_soloist_connect
 
-Report plugin problems there.
-Problems with Soloist itself, or with Spotify accounts and playback, belong with Spotify; the project repository lists where each one goes.
+Report plugin problems at the plugin repository.
+Problems with the shim belong at the shim repository.
+Problems with Soloist itself, or with Spotify accounts and playback, belong with Spotify; the plugin repository lists where each one goes.
 
 ---
 

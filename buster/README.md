@@ -38,7 +38,7 @@ The script stages `soloist_connect/` as committed, lays `plugin/` over it, refus
 
 ## Installing on a Volumio 3 player
 
-Download the `-buster` zip from the release page, then on the player:
+Download the `-buster` zip from the [releases page](https://github.com/foonerd/volumio_soloist_connect/releases), then on the player:
 
 ```
 mkdir -p /home/volumio/soloist_connect

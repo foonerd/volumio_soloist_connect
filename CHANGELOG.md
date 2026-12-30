@@ -2,6 +2,22 @@
 
 All notable changes to Spotify Soloist Connect are recorded here. The format follows Keep a Changelog; versions follow Semantic Versioning. From 0.9.3 each version is also assembled as a best effort Volumio 3 (buster) build, carrying the same version and the same changes; see `buster/README.md`.
 
+## [0.9.15] - 2026-12-24
+
+- **An update no longer turns this plugin on when it was off.** An update of a disabled plugin left it enabled, and at the next start this plugin came up and turned off the Spotify plugin in use. The installer now disables it again.
+
+## [0.9.14] - 2026-12-24
+
+- **The token window says how to get the token, and where to choose this device.** The window has a Help button with each step. The window that says Soloist is ready shows where to choose this device in Spotify.
+
+## [0.9.13] - 2026-12-23
+
+- **The other Spotify plugins stay off after an update.** After an update, the other Spotify plugins no longer stay on next to this one.
+
+## [0.9.12] - 2026-12-23
+
+- **A token window, one Spotify plugin at a time, and the player name.** Turning the plugin on without a token opens a window that says how to get one and takes it. Only one Spotify plugin can be on: this one turns the others off, and back on when it goes. The device has the name of the player. Soloist updates itself by default. A change of audio output takes effect at once. The settings page is grouped, with the rarely changed fields under Advanced.
+
 ## [0.9.11] - 2026-11-19
 
 - **Next keeps a Volumio playlist in queue mode.** The Next button stops the current service before core plays the following row, and that stop was forgetting the row. The pause Soloist then reports for it arrived after the next row was armed and was taken as another session, so queue mode ended and the following Next sent `skip_next` and paused. The stopped row is now remembered, the same way a row that plays to the end already is.

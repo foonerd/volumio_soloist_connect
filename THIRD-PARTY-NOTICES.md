@@ -53,10 +53,13 @@ Keys must not be shared or redistributed.
 ### glibc sideload
 
 On Debian Bookworm the system glibc is 2.36 and Soloist requires 2.38 or newer.
-`soloist_connect/setup-glibc.sh` downloads `libc6`, `libgcc-s1`, `libstdc++6`
-and `libatomic1` from the official Debian archive at install time and unpacks
-them into a private sysroot under `/data/soloist/sysroot`.
-Nothing from Debian is redistributed in this repository.
+`soloist_connect/setup-glibc.sh` unpacks `libc6`, `libgcc-s1`, `libstdc++6`
+and `libatomic1` into a private sysroot under `/data/soloist/sysroot`.
+Those packages are listed in `soloist_connect/volumio-plugin.json` with a
+`snapshot.debian.org` URL for each architecture. A store package built with
+the Volumio plugin SDK downloads them. They are not committed in this
+repository. The Volumio 3 build still downloads the same packages from the
+Debian archive at install time.
 The system glibc is not modified.
 glibc is LGPL-2.1-or-later; the other packages carry their own Debian terms.
 

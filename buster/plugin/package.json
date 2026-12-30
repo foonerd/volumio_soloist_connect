@@ -8,7 +8,7 @@
   },
   "author": "Just a Nerd",
   "license": "MIT",
-  "repository": "https://github.com/foonerd/alsa_soloist_connect",
+  "repository": "https://github.com/foonerd/volumio_soloist_connect",
   "volumio_info": {
     "prettyName": "Spotify Soloist Connect",
     "plugin_type": "music_service",

@@ -5,10 +5,10 @@ Build system and source for the **Spotify Soloist Connect** plugin for Volumio.
 The plugin turns a Raspberry Pi or x86 Volumio device into a Spotify Connect endpoint using [Spotify Soloist](https://developer.spotify.com/documentation/soloist), with audio leaving through `pcm.volumio`.
 There is no PulseAudio daemon and no PipeWire on the device.
 
-This repository holds the plugin. The Pulse shim is developed and released in [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect). The plugin tree carries one published shim release, named in `soloist_connect/alsa-lib/RELEASE`. An accepted build is published to the Volumio plugin store as a separate process.
+This repository holds the plugin: the Volumio 4 main line in `soloist_connect/`, and the best effort Volumio 3 build under `buster/`. The Pulse shim is developed and released in [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect). The plugin tree carries one published shim release, named in `soloist_connect/alsa-lib/RELEASE`. An accepted build is published to the Volumio plugin store as a separate process.
 
-> **Cutting-edge, version 0.9.11.** The store package stays 0.9.1 until this build is accepted.
-> The store package, when published, is a separately accepted build.
+> **Cutting-edge, version 0.9.15.** The store package stays 0.9.1 until this build is accepted.
+> The store package, when published, is a separately accepted build. The latest GitHub release of this repository is still `v0.9.11`.
 
 > **Unofficial project.**
 > Not affiliated with, endorsed by or sponsored by Spotify AB.
@@ -48,10 +48,13 @@ PulseAudio is never installed, and the system glibc is never modified.
 
 | Path | What |
 |---|---|
-| `soloist_connect/` | The Volumio plugin. This is what gets zipped and installed. |
+| `soloist_connect/` | The Volumio 4 plugin. This is what gets zipped and installed. |
 | `soloist_connect/README.md` | User-facing documentation, ships with the package. |
 | `soloist_connect/LICENSE` | MIT, ships with the package. |
 | `soloist_connect/index.js` | Plugin controller: daemon lifecycle, WebSocket client, state mapping, queue mode, browse tile. |
+| `soloist_connect/stay-disabled.js` | After an update of a plugin that was off, turns it off again. |
+| `soloist_connect/volumio-plugin.json` | The Volumio 4 manifest: version, engines, `system.binaries` for the shim and the glibc packages. |
+| `soloist_connect/service/` | `soloist.service` and `soloist-update.service`. |
 | `soloist_connect/assets/` | Browse-tile sourceicon (`spotify.svg`). |
 | `soloist_connect/test/` | Queue-mode and browse harness. No daemon, no ALSA. `npm test` from `soloist_connect/`. |
 | `soloist_connect/alsa-lib/{amd64,arm64,armhf}/` | Shipped `libpulse.so.0`: the shim release named in `soloist_connect/alsa-lib/RELEASE`, moved by `scripts/shim-release.sh pin`. |
@@ -92,29 +95,11 @@ A fork reads another repository's releases with `SHIM_RELEASE_REPO=<owner>/<repo
 
 ## What this shim does
 
-The contract is in the shim repository's [`shim/src/stream.c`](https://github.com/foonerd/alsa_soloist_connect/blob/main/shim/src/stream.c). A longer note is in its [`shim/README.md`](https://github.com/foonerd/alsa_soloist_connect/blob/main/shim/README.md).
+The contract is in the shim repository's [`shim/src/stream.c`](https://github.com/foonerd/alsa_soloist_connect/blob/main/shim/src/stream.c). The guide is its [`shim/README.md`](https://github.com/foonerd/alsa_soloist_connect/blob/main/shim/README.md).
 
-**S16 into `plug:volumio`.** Soloist decodes to FLOAT32. The shim converts to S16_LE (S32_LE if S16 is refused) and writes that. Packed S24_3LE is never opened: `plug` accepts it and `volumioswitch` then fails. `pcm.softvolume` is not assumed to exist. Played time is taken from the PCM we opened (`write_index` − ring − `snd_pcm_delay`), not by scanning `/proc/asound` for another card. Bit-perfect is not possible on this chain.
+The library writes the client format at the client rate: FLOAT32 into `plug:volumio`. It does not pick S16 or S32. The outer `plug:` converts. Played time is taken from the PCM the library opened. Cork is not a close: pause keeps the PCM so resume is instant. The close happens when the plugin writes `APULSE_YIELD_PATH`, or on disconnect.
 
-**Pulse parameters pace the client, not the device.** `tlength` (capped by `APULSE_MAX_TLENGTH_MS`) and `minreq` are the Pulse buffer target and write quantum. The ALSA period is `snd_pcm_hw_params_set_period_size_near`. Deriving the period from `minreq` as frames produced ~882 and coupled the Output Buffer slider to the IRQ size; testers changing the slider could not uncouple them.
-
-**The ring is sized in time** at the client's own frame size, not a fixed byte count. A 72 KB ring is 418 ms of S16 stereo and 209 ms of FLOAT32 stereo. Soloist decodes lossy to S16 and lossless to FLOAT32, so a byte-sized ring gave lossless half the buffer while writing twice as much per call.
-
-**`pa_stream_writable_size` is the room left against `tlength`**, not the whole ring. A real Pulse server holds the client at the level it was told to hold. Without that bound the client writes until the ring is full, stalls, then bursts. That alternation was the lossless hunt: Soloist supplied at about 1.234x realtime, filled the ring, got zero, then burst again.
-
-A flush discards the ring, so both `write_index` and `read_index` reset with it. Leaving `write_index` at its accumulated value made `fill` read as the whole session and `writable_size` return zero permanently. `pa_stream_disconnect` has the same hazard on reconnect.
-
-**Flush discards the ring, not the PCM.** `pa_stream_flush` drops queued Pulse bytes and resets `write_index` / `read_index`. It does not `snd_pcm_drop` or `prepare`. Drop on a handle whose `avail` still looked healthy is what killed Motivo MultiRoom `volumioOutput` on the second seek. Committed ALSA audio plays out to the output-buffer bound. If the handle is already dead (`drop_unsafe`, or a hard `avail` error), flush still reopens on the existing close worker.
-
-**Cork is not a close.** Pause keeps the PCM so resume is instant. Closing on cork creates a new device instance, `hw_ptr` restarts at zero, and the reopen races whoever took the chain. A write gap is not a release either. The close happens only when the plugin writes `APULSE_YIELD_PATH`, or on disconnect.
-
-**READY is synchronous.** `pa_context_connect` sets CONNECTING then READY in the same call. Deferring READY onto the Pulse thread left Soloist in `wait()` forever: no stream, no PCM, Spotify "can't play this right now."
-
-**Stop is bounded.** `snd_pcm_drop` / `close` run on a detached worker. `pa_threaded_mainloop_stop` timed-joins (2 s) and abandons the loop thread rather than joining a closer that never returns. The I/O callback never closes the PCM.
-
-**An xrun is `snd_pcm_prepare` with the playhead held.** Closing from the I/O callback SIGSEGV'd Soloist. Resetting the clock to zero was worse than the original stop: `read_index` then advanced only at underruns. The audio ALSA held is gone, so `read_index` becomes `write_index` less what is still in the ring and was never offered. If `prepare` succeeds and `avail` is still dead, that is not an xrun: it is a dead switcher target, and the reopen path above runs. The I/O callback never closes the PCM; reopen is deferred onto the Pulse loop.
-
-Environment names stay `APULSE_*`. They are historical; renaming is a later change. See the shim repository's [`shim/README.md`](https://github.com/foonerd/alsa_soloist_connect/blob/main/shim/README.md).
+Environment names stay `APULSE_*`. They are historical. See the shim repository's [`shim/README.md`](https://github.com/foonerd/alsa_soloist_connect/blob/main/shim/README.md).
 
 ---
 
@@ -132,8 +117,8 @@ That package can lag this repository.
 
 ```
 cd /home/volumio
-git clone --depth 1 --filter=blob:none --sparse https://github.com/foonerd/alsa_soloist_connect.git
-cd alsa_soloist_connect
+git clone --depth 1 --filter=blob:none --sparse https://github.com/foonerd/volumio_soloist_connect.git
+cd volumio_soloist_connect
 git sparse-checkout set soloist_connect
 cd soloist_connect
 volumio plugin install
@@ -143,13 +128,15 @@ volumio plugin install
 
 ```
 cd /home/volumio
-wget -O alsa_soloist_connect-main.zip https://github.com/foonerd/alsa_soloist_connect/archive/refs/heads/main.zip
-miniunzip alsa_soloist_connect-main.zip
-cd alsa_soloist_connect-main/soloist_connect
+wget -O volumio_soloist_connect-main.zip https://github.com/foonerd/volumio_soloist_connect/archive/refs/heads/main.zip
+miniunzip volumio_soloist_connect-main.zip
+cd volumio_soloist_connect-main/soloist_connect
 volumio plugin install
 ```
 
-If the zip is already in `/home/volumio`, skip `wget` and run `miniunzip` on that file. The archive unpacks to `alsa_soloist_connect-main/soloist_connect/`.
+If the zip is already in `/home/volumio`, skip `wget` and run `miniunzip` on that file. The archive unpacks to `volumio_soloist_connect-main/soloist_connect/`.
+
+The glibc packages named in `soloist_connect/volumio-plugin.json` are not committed. A store package built with the Volumio plugin SDK downloads them. A git clone or a GitHub zip of this tree does not contain `glibc/*.deb`. On Volumio 4, `setup-glibc.sh` unpacks those files; without them the sideload cannot complete.
 
 ### Replacing a previous git or zip install
 
@@ -158,7 +145,7 @@ If the zip is already in `/home/volumio`, skip `wget` and run `miniunzip` on tha
 
 ```
 cd /home/volumio
-sudo rm -rf alsa_soloist_connect alsa_soloist_connect-main
+sudo rm -rf volumio_soloist_connect volumio_soloist_connect-main alsa_soloist_connect alsa_soloist_connect-main
 ```
 
 3. Reboot, then install again with git or zip as above.
@@ -178,21 +165,20 @@ flowchart TD
     B --> J["setup-glibc.sh"]
     J --> K{"system glibc 2.38 or newer"}
     K -->|"yes"| L["no sideload"]
-    K -->|"no"| M["trixie libc6 into /data/soloist/sysroot"]
+    K -->|"no"| M["unpack glibc/*.deb into /data/soloist/sysroot"]
     M --> N["patch-soloist.sh sets ELF interpreter"]
-    B --> O["systemd unit soloist.service"]
-    B --> P["sudoers rules for start, stop, restart, disable, update"]
+    B --> O["systemd units soloist.service and soloist-update.service"]
 ```
 
 Notable points:
 
 - `libatomic1` and `patchelf` are installed if missing.
-- Bookworm's glibc is 2.36 and Soloist needs 2.38 or newer. A private sysroot is sideloaded into `/data/soloist/sysroot` and the binary is ELF-patched against it. The system glibc is left alone. Launching through an explicit `ld-linux` instead of patching breaks Soloist's subprocesses.
-- The launcher exports the ALSA device as `APULSE_PLAYBACK_DEVICE`, derived from `PLAYBACK_DEVICE` in the env file. The names are historical. The unit deliberately does **not** pin the device: the launcher treats an existing value as an override, so a pinned unit would win permanently and PeppyMeter metering would silently do nothing. `unpin-playback-device.sh` removes the line from older installs. The launcher also exports `APULSE_MAX_TLENGTH_MS`, `APULSE_YIELD_PATH`, `APULSE_EXTERNAL_VOLUME` and, when non-zero, `APULSE_OUTPUT_TRIM_DB`.
-- Exit code 10 means the build expired. The unit uses `RestartPreventExitStatus=10` so it does not loop; `ensureBinaryFresh` re-downloads on the next `startDaemon`. While the plugin process stays up, a 24 h timer inspects remaining days from `soloist --version`. Opt-in `auto_update_binary` (default off) may then pull through the same download script and restart the daemon without the Update-button reboot.
+- Bookworm's glibc is 2.36 and Soloist needs 2.38 or newer. The packages listed in `volumio-plugin.json` are unpacked into `/data/soloist/sysroot` and the binary is ELF-patched against that sysroot. The system glibc is left alone. Launching through an explicit `ld-linux` instead of patching breaks Soloist's subprocesses.
+- The launcher exports the ALSA device as `APULSE_PLAYBACK_DEVICE`, derived from `PLAYBACK_DEVICE` in the env file. The names are historical. The unit does **not** pin the device: the launcher treats an existing value as an override, so a pinned unit would win permanently and PeppyMeter metering would silently do nothing. The launcher also exports `APULSE_MAX_TLENGTH_MS`, `APULSE_YIELD_PATH`, `APULSE_EXTERNAL_VOLUME` and, when non-zero, `APULSE_OUTPUT_TRIM_DB`.
+- Exit code 10 means the build expired. The unit uses `RestartPreventExitStatus=10` so it does not loop; `ensureBinaryFresh` re-downloads on the next `startDaemon`. While the plugin process stays up, a 24 h timer inspects remaining days from `soloist --version`. `auto_update_binary` (default on) may then pull through `soloist-update.service` and restart the daemon without the Update-button reboot.
 - The unit has no `[Install]` `WantedBy`. Plugin `onStart` restarts it; `onStop` stops it and disables it so a leftover enable cannot bring the daemon back at boot with the plugin off.
-- On an update of an enabled plugin, install.sh schedules a restart of the Volumio backend eight seconds out, as a transient systemd timer. Volumio's `updatePlugin` stops the running plugin before the install and only sets the enabled flag afterwards; it never starts the plugin, and a toggle from the UI loads the previous module from Node's require cache. A fresh install has no plugins.json entry and is left to the UI's enable prompt.
-- Sudoers rules are named `volumio-user-soloist_connect` so they are included after `/etc/sudoers.d/volumio-user`, matching the convention in `volumio-plugins-sources-bookworm`.
+- On an update of an enabled plugin, install.sh schedules a restart of the Volumio backend eight seconds out, as a transient systemd timer. Volumio's `updatePlugin` stops the running plugin before the install and only sets the enabled flag afterwards; it never starts the plugin, and a toggle from the UI loads the previous module from Node's require cache. A fresh install has no plugins.json entry and is left to the UI's enable prompt. An update of a plugin that was off runs `stay-disabled.js`, so the plugin stays off.
+- The Volumio 4 installer writes no sudoers file. `uninstall.sh` removes `/etc/sudoers.d/volumio-user-soloist_connect` if a version before 0.9.12 left it.
 
 ---
 
@@ -205,7 +191,7 @@ A tag `v<version>` on `main` runs `release.yml`: the checks on Node 14 and Node 
 | `soloist_connect-<version>.zip` | Volumio 4, the main line, `soloist_connect/` as git holds it |
 | `soloist_connect-<version>-buster.zip` | Volumio 3, best effort, `soloist_connect/` with `buster/plugin/` laid over it; see [buster/README.md](buster/README.md) |
 
-Each zip is the plugin tree as committed and nothing else: no `node_modules`, no lockfile, no build metadata. A player installs the dependencies itself through `volumio plugin install`, as it does for the git and zip paths above. `scripts/package.sh [bookworm|buster]` builds the same zip on a workstation from the committed tree. It refuses to build when the two `package.json` versions differ, and it refuses a tree that names the other target: the main zip may not say Volumio 3 or buster anywhere, the buster zip may not say Volumio 4 or bookworm. The store's own `submit` accepts only the submitting device's codename in `volumio_info.os`, so that separation is a store rule. The release is created as a draft; once the main-line zip has been through the device checks it is published by hand, as a pre-release or as the latest. Store submission is a separate process from a player, as before.
+Each zip is the plugin tree as committed and nothing else: no `node_modules`, no lockfile, no build metadata, and no `glibc/*.deb`. A player installs the dependencies itself through `volumio plugin install`, as it does for the git and zip paths above. The Volumio plugin SDK, when it builds a store package, downloads the glibc packages named in `volumio-plugin.json`; `scripts/package.sh` does not. `scripts/package.sh [bookworm|buster]` builds the same zip on a workstation from the committed tree. It refuses to build when the two `package.json` versions differ, and it refuses a tree that names the other target: the main zip may not say Volumio 3 or buster anywhere, the buster zip may not say Volumio 4 or bookworm. The store's own `submit` accepts only the submitting device's codename in `volumio_info.os`, so that separation is a store rule. The release is created as a draft; once the main-line zip has been through the device checks it is published by hand, as a pre-release or as the latest. Store submission is a separate process from a player, as before.
 
 ## Architecture detection
 
@@ -391,13 +377,13 @@ The other direction is covered on start. `syncPeppyMeteringFromPeppy()` asks Pep
 Environment=APULSE_PLAYBACK_DEVICE=plug:volumio
 ```
 
-which wins permanently, so the env file would never be read and metering would appear to do nothing at all. `unpin-playback-device.sh` strips that line and reloads systemd; `onStart` runs it whenever the line is present. `install.sh` no longer writes it, and both sudoers entries are in place.
+which wins permanently, so the env file would never be read and metering would appear to do nothing at all. The unit this tree ships has no such line.
 
 `peppy_metering` is deliberately absent from `UIConfig.json`. PeppyMeter owns the toggle, and two switches for one behaviour drift apart.
 
-### Running alongside the stock Spotify plugin
+### One Spotify plugin at a time
 
-`warnIfSpopStarted()` reads `/data/configuration/plugins.json` and toasts a warning when `music_service.spop` is STARTED, on plugin start and when the settings page opens. Both plugins claim the same source and the same metered PCM; running them together is not supported.
+`guardSpotify()` turns off the other plugins that make this player a Spotify device (`spotifyconnect`, `spop`, `volspotconnect2`, `spotify_connect`) and turns them back on when this plugin goes off. Running them together is not supported.
 
 ---
 
@@ -481,7 +467,7 @@ What it makes visible, none of which reaches the journal otherwise:
 |---|---|
 | `context ready` | Pulse context reached READY (must appear before any stream) |
 | `connect corked= tlength= minreq=` | stream connect parameters actually used |
-| `pcm open ... client_fmt= alsa=` | device negotiated (S16, not FLOAT32) |
+| `pcm open ... client_fmt= alsa=` | device opened; the format written is the client format |
 | `pcm close handed off keep=` | yield or disconnect started a close worker |
 | `avail` / `writei` / `pcm prepare failed` | ALSA fault and whether prepare ran |
 | `mainloop join timed out, abandoning thread` | stop did not wait forever on `snd_pcm_close` |
@@ -514,7 +500,7 @@ Please route reports to the project that can act on them.
 
 | Symptom | Where it belongs |
 |---|---|
-| Plugin behaviour, packaging, install, Volumio integration | this repository |
+| Plugin behaviour, packaging, install, Volumio integration | [foonerd/volumio_soloist_connect](https://github.com/foonerd/volumio_soloist_connect) |
 | Pulse shim (`libpulse.so.0`) playback, xruns, stop hangs | [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect) |
 | Soloist client bugs and crashes | [spotify/soloist issues](https://github.com/spotify/soloist/issues) (issue creation is currently restricted) |
 | Soloist questions, support, feature requests | the [Spotify Developer Community](https://developer.spotify.com/community) thread linked from the Soloist docs |
