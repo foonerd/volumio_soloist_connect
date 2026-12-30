@@ -20,7 +20,7 @@ Best effort. The plugin's main line is `soloist_connect/`, for Volumio 4 on Debi
 | `install.sh` | No apt at all. buster's apt has no patchelf, and the sideloaded sysroot already carries libatomic. |
 | `setup-glibc.sh` | Sideloads patchelf into the private sysroot the same way as the glibc, because buster's apt has none. Never runs apt. |
 | `download-soloist.sh`, `patch-soloist.sh`, `launch-soloist.sh` | Look for patchelf in the sysroot's bin when the system has none. |
-| `alsa-lib/SOURCE.md` | The shim provenance, naming the build container by Debian version number. |
+| `alsa-lib/SOURCE.md` | The shim provenance: the published release in `foonerd/alsa_soloist_connect`. |
 | `volumio-plugin.json` | The store text and engines name Volumio 3. The main file names Volumio 4, which the buster zip may not contain. |
 | `service/soloist.service` | The unit description names Volumio 3. The main unit names Volumio 4, which the buster zip may not contain. |
 

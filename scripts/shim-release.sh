@@ -1,25 +1,17 @@
 #!/bin/bash
-# The shim release line, one tool for the moves around it:
+# The Pulse shim this repository carries, taken from the shim's release line:
 #
-#   scripts/shim-release.sh version
-#   scripts/shim-release.sh archive <arch>
 #   scripts/shim-release.sh pin <tag>
 #   scripts/shim-release.sh fetch [dir]
 #   scripts/shim-release.sh verify [dir]
 #
-# A shim release is the tag shim-v<version> on this repository, built and
-# published by .github/workflows/shim-release.yml: one archive per
-# architecture, soloist-shim-<version>-<arch>.tar.gz, holding libpulse.so.0,
-# SOURCE_REVISION and LICENSE, with the digests in SHA256SUMS. The plugin
-# payload is the first two; LICENSE rides along for whoever unpacks the
-# archive on its own.
+# The shim is libpulse.so.0, developed and released in
+# github.com/foonerd/alsa_soloist_connect. A release there is the tag
+# shim-v<version>: one archive per architecture,
+# soloist-shim-<version>-<arch>.tar.gz, holding libpulse.so.0,
+# SOURCE_REVISION and LICENSE, with the digests in SHA256SUMS. The payload a
+# zip carries is the first two, under alsa-lib/<arch>/.
 #
-# version  prints the shim version, CMake's VERSION in shim/CMakeLists.txt.
-# archive  takes out/<arch>/ as docker/run-docker-shim.sh leaves it and writes
-#          the archive into dist/. The build must be of HEAD with a clean
-#          shim/, so SOURCE_REVISION names the commit the archive came from.
-#          The archive is reproducible: entries sorted, owner 0:0, mtime the
-#          commit time, gzip without a name or timestamp.
 # pin      downloads one release's archives, checks them against its
 #          SHA256SUMS, unpacks them into soloist_connect/alsa-lib/<arch>/ and
 #          writes the pin, soloist_connect/alsa-lib/RELEASE: the tag on the
@@ -52,21 +44,6 @@ trap '[ -z "$TMP" ] || rm -rf "$TMP"' EXIT
 
 die() { echo "shim-release: $*" >&2; exit 1; }
 
-arch_ok() {
-  case "$1" in
-    amd64|arm64|armhf) ;;
-    *) die "unknown arch '$1' (amd64, arm64, armhf)" ;;
-  esac
-}
-
-version() {
-  local v
-  v=$(sed -n 's/^[[:space:]]*VERSION[[:space:]]*\([0-9][0-9.]*\)[[:space:]]*$/\1/p' shim/CMakeLists.txt)
-  [ -n "$v" ] || die "shim/CMakeLists.txt has no VERSION line"
-  [ "$(printf '%s\n' "$v" | wc -l)" -eq 1 ] || die "shim/CMakeLists.txt has more than one VERSION line"
-  printf '%s\n' "$v"
-}
-
 # The archive names of one release, in architecture order.
 archives() {
   local v=${1#shim-v} a
@@ -83,26 +60,6 @@ payload_paths() {
       printf '%s/%s\n' "$a" "$f"
     done
   done
-}
-
-archive() {
-  local arch=$1 v out head rev tarball f
-  arch_ok "$arch"
-  v=$(version)
-  out=out/$arch
-  for f in "${PAYLOAD[@]}"; do
-    [ -f "$out/$f" ] || die "$out/$f is missing; docker/run-docker-shim.sh $arch builds it"
-  done
-  head=$(git rev-parse HEAD)
-  rev=$(tr -d '[:space:]' < "$out/SOURCE_REVISION")
-  [ "$rev" = "$head" ] || die "$out was built from $rev, HEAD is $head; rebuild"
-  [ -z "$(git status --porcelain -- shim)" ] || die "shim/ has uncommitted changes; an archive is of a commit"
-  mkdir -p dist
-  tarball=dist/soloist-shim-$v-$arch.tar.gz
-  tar --sort=name --owner=0 --group=0 --numeric-owner \
-      --mtime="@$(git log -1 --format=%ct)" -cf - \
-      -C "$out" "${PAYLOAD[@]}" -C "$ROOT" LICENSE | gzip -n -9 > "$tarball"
-  echo "shim-release: $tarball: $(stat -c %s "$tarball") bytes, sha256 $(sha256sum "$tarball" | cut -d' ' -f1), from $rev"
 }
 
 pin_tag() {
@@ -192,13 +149,11 @@ verify() {
 }
 
 usage() {
-  echo "usage: scripts/shim-release.sh version | archive <arch> | pin <tag> | fetch [dir] | verify [dir]" >&2
+  echo "usage: scripts/shim-release.sh pin <tag> | fetch [dir] | verify [dir]" >&2
   exit 2
 }
 
 case "${1:-}" in
-  version) [ $# -eq 1 ] || usage; version ;;
-  archive) [ $# -eq 2 ] || usage; archive "$2" ;;
   pin) [ $# -eq 2 ] || usage; pin "$2" ;;
   fetch) [ $# -le 2 ] || usage; fetch "${2:-dist/shim}" ;;
   verify) [ $# -le 2 ] || usage; verify "${2:-$TREE}" ;;

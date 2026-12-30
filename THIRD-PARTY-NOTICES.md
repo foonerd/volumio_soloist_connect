@@ -5,23 +5,24 @@ It does not relicense, override or replace any of their terms.
 Each component below keeps its own licence, and those terms govern that component.
 
 The project's own code is MIT, Copyright (c) 2026 Just a nerd. See [LICENSE](LICENSE).
-That includes the Pulse shim in [`shim/`](shim/) and the shipped
-`libpulse.so.0` under `soloist_connect/alsa-lib/`.
+That includes the shipped `libpulse.so.0` under `soloist_connect/alsa-lib/`.
+The Pulse shim source is in https://github.com/foonerd/alsa_soloist_connect.
 
 ---
 
 ## Redistributed in this repository and in the plugin package
 
-### PulseAudio public headers
+### Pulse shim
 
-- Upstream: https://www.freedesktop.org/wiki/Software/PulseAudio/
-- Licence: LGPL-2.1-or-later
-- Copyright 2004-2006 Lennart Poettering; Copyright 2006 Pierre Ossman for Cendio AB
-- Where: [`shim/include/pulse/`](shim/include/pulse/), used at build time only
+- Source and releases: https://github.com/foonerd/alsa_soloist_connect
+- Licence: MIT
+- Where: `soloist_connect/alsa-lib/<arch>/libpulse.so.0`, the published
+  release named in `soloist_connect/alsa-lib/RELEASE`
 
 The shim is an independent implementation of the PulseAudio client symbols
 Soloist looks up. No PulseAudio library code is redistributed. The shipped
-`libpulse.so.0` is this project's MIT code.
+`libpulse.so.0` is this project's MIT code. The PulseAudio public headers
+used to build it stay in the shim repository.
 
 ---
 

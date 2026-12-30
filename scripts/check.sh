@@ -14,7 +14,7 @@ cd "$ROOT"
 echo "check: node $(node --version)"
 
 echo "check: shell syntax"
-for f in soloist_connect/*.sh buster/plugin/*.sh scripts/*.sh build-matrix.sh docker/*.sh; do
+for f in soloist_connect/*.sh buster/plugin/*.sh scripts/*.sh; do
   bash -n "$f"
 done
 

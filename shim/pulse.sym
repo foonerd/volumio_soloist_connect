@@ -1,6 +1,0 @@
-{
-  global:
-    pa_*;
-  local:
-    *;
-};

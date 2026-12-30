@@ -1,11 +1,11 @@
-# alsa_soloist_connect
+# volumio_soloist_connect
 
-Build system and source for the **Spotify Soloist Connect** plugin for Volumio 4.
+Build system and source for the **Spotify Soloist Connect** plugin for Volumio.
 
-The plugin turns a Raspberry Pi or x86 Volumio 4 device into a Spotify Connect endpoint using [Spotify Soloist](https://developer.spotify.com/documentation/soloist), with audio leaving through `pcm.volumio`.
+The plugin turns a Raspberry Pi or x86 Volumio device into a Spotify Connect endpoint using [Spotify Soloist](https://developer.spotify.com/documentation/soloist), with audio leaving through `pcm.volumio`.
 There is no PulseAudio daemon and no PipeWire on the device.
 
-This repository holds the plugin and the in-tree Pulse shim. Cutting-edge work and bugfixes stay here. An accepted build is published to the Volumio plugin store as a separate process.
+This repository holds the plugin. The Pulse shim is developed and released in [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect). The plugin tree carries one published shim release, named in `soloist_connect/alsa-lib/RELEASE`. An accepted build is published to the Volumio plugin store as a separate process.
 
 > **Cutting-edge, version 0.9.11.** The store package stays 0.9.1 until this build is accepted.
 > The store package, when published, is a separately accepted build.
@@ -23,10 +23,11 @@ This document is for people building or modifying the plugin.
 
 Soloist has no ALSA backend. It plays through PipeWire, or falls back to PulseAudio. Volumio 4 has neither.
 
-The plugin therefore ships a purpose-driven `libpulse.so.0` from [`shim/`](shim/) and launches Soloist with `LD_LIBRARY_PATH` pointed at it.
-The library implements the 48 `pa_*` symbols Soloist `dlsym`s ([`shim/ABI.txt`](shim/ABI.txt)) and writes FLOAT32 into `plug:volumio`, so Volumio's volume control, DSP and other AAMPP contributions all apply. The outer `plug:` converts; the shim does not pick S16/S32.
+The plugin therefore ships a purpose-driven `libpulse.so.0` and launches Soloist with `LD_LIBRARY_PATH` pointed at it.
+The library implements the 48 `pa_*` symbols Soloist `dlsym`s and writes FLOAT32 into `plug:volumio`, so Volumio's volume control, DSP and other AAMPP contributions all apply. The outer `plug:` converts; the shim does not pick S16/S32.
+The ABI list is in the shim repository: [`shim/ABI.txt`](https://github.com/foonerd/alsa_soloist_connect/blob/main/shim/ABI.txt).
 
-It is not [apulse](https://github.com/i-rinat/apulse) and not a Pulse server. Library version is **0.2.13**, release `shim-v0.2.13`: the source is this repository, the plugin tree carries the release named in `soloist_connect/alsa-lib/RELEASE`, and `SOURCE_REVISION` is the git commit that produced each shipped `.so`.
+It is not [apulse](https://github.com/i-rinat/apulse) and not a Pulse server. Library version is **0.2.13**, release `shim-v0.2.13` of [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect). The plugin tree carries the release named in `soloist_connect/alsa-lib/RELEASE`, and `SOURCE_REVISION` is the git commit of that repository that produced each shipped `.so`.
 
 ```mermaid
 flowchart LR
@@ -47,7 +48,6 @@ PulseAudio is never installed, and the system glibc is never modified.
 
 | Path | What |
 |---|---|
-| `shim/` | Pulse shim 0.2.13 source, its contract for any ALSA host, and its changelog. See [`shim/README.md`](shim/README.md). The plugin ships the release named in `soloist_connect/alsa-lib/RELEASE`. |
 | `soloist_connect/` | The Volumio plugin. This is what gets zipped and installed. |
 | `soloist_connect/README.md` | User-facing documentation, ships with the package. |
 | `soloist_connect/LICENSE` | MIT, ships with the package. |
@@ -56,85 +56,28 @@ PulseAudio is never installed, and the system glibc is never modified.
 | `soloist_connect/test/` | Queue-mode and browse harness. No daemon, no ALSA. `npm test` from `soloist_connect/`. |
 | `soloist_connect/alsa-lib/{amd64,arm64,armhf}/` | Shipped `libpulse.so.0`: the shim release named in `soloist_connect/alsa-lib/RELEASE`, moved by `scripts/shim-release.sh pin`. |
 | `soloist_connect/*.sh` | Arch detection, CDN download, glibc sideload, ELF patch, launcher, install, uninstall. |
-| `docker/Dockerfile.shim.{amd64,arm64,armhf}` | Bookworm build images. `libasound2-dev` and a toolchain, nothing else. |
-| `docker/run-docker-shim.sh` | Live builder. Compiles `shim/` in a Bookworm container. |
-| `scripts/build-shim.sh` | Runs inside the container. |
-| `build-matrix.sh` | Builds all three architectures. |
 | `buster/` | The best effort Volumio 3 (buster) build: whole files laid over `soloist_connect/` at packaging time, and its own README. Neither build mentions the other; the versions are lock step. |
 | `scripts/package.sh`, `scripts/check.sh`, `scripts/release-notes.sh` | The release train: assemble a zip per target, the workshop pass CI runs, the notes from `CHANGELOG.md`. |
-| `scripts/shim-release.sh` | The shim release line: archive a build, pin a release into the plugin tree, fetch and verify the pinned one. See [Shim releases](#shim-releases). |
-| `.github/workflows/` | `ci.yml` on every push, `release.yml` on a `v*` tag, `shim-release.yml` on a `shim-v*` tag. |
+| `scripts/shim-release.sh` | Pin a published shim release into the plugin tree, fetch it, and verify the payload. See [The Pulse shim](#the-pulse-shim). |
+| `.github/workflows/` | `ci.yml` on every push, `release.yml` on a `v*` tag. |
 | `THIRD-PARTY-NOTICES.md` | Full attribution for everything this project aggregates. |
 
-`out/` is build output and is not committed.
 The Soloist binary is never committed and never packaged.
 
 ---
 
-## Building the Pulse shim
+## The Pulse shim
 
 The plugin package must contain `alsa-lib/<arch>/libpulse.so.0` for the target architecture.
-Those libraries are built from `shim/` in Docker on a host with `qemu-user-static` for the ARM targets.
-
-```mermaid
-flowchart LR
-    Matrix["build-matrix.sh"] --> Amd64["run-docker-shim.sh amd64"]
-    Matrix --> Arm64["run-docker-shim.sh arm64"]
-    Matrix --> Armhf["run-docker-shim.sh armhf"]
-    Amd64 --> Bookworm["Bookworm container"]
-    Arm64 --> Bookworm
-    Armhf --> Bookworm
-    Bookworm --> Build["scripts/build-shim.sh"]
-    Build --> Cmake["cmake shim/"]
-    Cmake --> Gate["ldd gate: libasound and libc only"]
-    Gate --> Out["out/ARCH/"]
-    Out --> Install["soloist_connect/alsa-lib/ARCH/"]
-    Install --> Verify["byte-for-byte verify"]
-```
-
-All three architectures:
-
-```
-cd alsa_soloist_connect
-./build-matrix.sh
-```
-
-One architecture:
-
-```
-./docker/run-docker-shim.sh amd64 --verbose
-```
-
-The build installs its output into `soloist_connect/alsa-lib/<arch>/` and compares every file byte-for-byte afterwards.
-A mismatch or a missing file fails the build.
-There is no manual copy step, deliberately: when there was one, a stale shim shipped while the build log looked correct.
-
-The git commit that produced each payload is recorded in `soloist_connect/alsa-lib/<arch>/SOURCE_REVISION`.
-The committed payload is the pinned shim release, described under [Shim releases](#shim-releases); a workstation build that installs into the tree is for development, and `scripts/check.sh` fails until the tree is pinned to a release again, so a hand-built library never reaches a zip.
-
-### The ldd gate
-
-The build fails if `libpulse.so.0` links `libpulse`, glib or pcre.
-Allowed runtime dependencies are the loader, the libc family and `libasound.so.2`.
-The authority for that list is `volumio-os/recipes/base/VolumioBase.conf`, which has `libasound2`.
-
-The build images carry `libasound2-dev` and a toolchain, and nothing else. glib and pcre2 were apulse's dependencies and are deliberately absent, so a reintroduced dependency fails at compile time rather than being caught by the gate afterwards.
-
-### Shim releases
-
-The shim has its own release line, separate from the plugin's. A tag `shim-v<version>` runs [`shim-release.yml`](.github/workflows/shim-release.yml): the three architectures are built from that commit by `docker/run-docker-shim.sh` on GitHub's runners, the ARM containers under QEMU as on a workstation, each library passes the ldd gate, the regression tests run in the same container where the source carries them, and one GitHub release carries `soloist-shim-<version>-<arch>.tar.gz` for `amd64`, `arm64` and `armhf` with their digests in `SHA256SUMS`.
+Those libraries are not built here. They are taken from a published release of [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect): a tag `shim-v<version>` carrying `soloist-shim-<version>-<arch>.tar.gz` for `amd64`, `arm64` and `armhf`, with their digests in `SHA256SUMS`.
 Each archive holds `libpulse.so.0`, `SOURCE_REVISION` and `LICENSE`; the plugin's payload is the first two.
-The tag must name the `VERSION` in `shim/CMakeLists.txt` and the heading of `shim/README.md`.
-The release is published as a pre-release and promoted by hand; run from the Actions tab, the workflow builds everything and publishes nothing.
-`ci.yml` compiles the amd64 library on every push and pull request, so a change under `shim/` is built before it is tagged.
+The contract, the environment and how to build the library are in that repository's [`shim/README.md`](https://github.com/foonerd/alsa_soloist_connect/blob/main/shim/README.md).
 
-`scripts/shim-release.sh` is the tool around that line:
+`scripts/shim-release.sh` is the tool around that pin:
 
 | Verb | What |
 |---|---|
-| `version` | The shim version, from `shim/CMakeLists.txt`. |
-| `archive <arch>` | `out/<arch>/` as the Docker build leaves it, into `dist/soloist-shim-<version>-<arch>.tar.gz`. Reproducible: sorted entries, owner 0:0, the commit time as mtime, gzip without a name or timestamp. Refuses a build that is not of HEAD or a `shim/` with uncommitted changes. |
-| `pin <tag>` | Downloads that release's archives, checks them against its `SHA256SUMS`, unpacks them into `soloist_connect/alsa-lib/<arch>/` and writes `soloist_connect/alsa-lib/RELEASE`: the tag on the first line, then the digest of each archive and of each unpacked file. |
+| `pin <tag>` | Downloads that release's archives from `foonerd/alsa_soloist_connect`, checks them against its `SHA256SUMS`, unpacks them into `soloist_connect/alsa-lib/<arch>/` and writes `soloist_connect/alsa-lib/RELEASE`: the tag on the first line, then the digest of each archive and of each unpacked file. |
 | `fetch [dir]` | Downloads the archives the pin names into `dir` (`dist/shim`), checks them against the pin and unpacks them. `scripts/package.sh <target> --shim dir` then refuses a zip whose payload is not that release byte for byte. |
 | `verify [dir]` | The payload in `dir` (`soloist_connect/alsa-lib`) against the pin, and both `alsa-lib/SOURCE.md` files state the pinned version. |
 
@@ -143,13 +86,13 @@ The plugin tree carries one release of this line.
 `scripts/check.sh` verifies the committed payload against the pin on every push; `ci.yml` and `release.yml` fetch that release and package with `--shim`, so a zip never carries a library that is not a published shim release.
 Moving the plugin to a new shim is one command, `scripts/shim-release.sh pin shim-v<version>`, then the version where the documentation states it, committed together.
 The shim version is stated by hand where the documentation names it, as the plugin version is; `verify` makes a mismatch fatal.
-A fork reads its own releases with `SHIM_RELEASE_REPO=<owner>/<repo>`; `SHIM_RELEASE_BASE` points `pin` and `fetch` at a mirror.
+A fork reads another repository's releases with `SHIM_RELEASE_REPO=<owner>/<repo>`; `SHIM_RELEASE_BASE` points `pin` and `fetch` at a mirror.
 
 ---
 
 ## What this shim does
 
-The contract is in [`shim/src/stream.c`](shim/src/stream.c). A longer note is in [`shim/README.md`](shim/README.md).
+The contract is in the shim repository's [`shim/src/stream.c`](https://github.com/foonerd/alsa_soloist_connect/blob/main/shim/src/stream.c). A longer note is in its [`shim/README.md`](https://github.com/foonerd/alsa_soloist_connect/blob/main/shim/README.md).
 
 **S16 into `plug:volumio`.** Soloist decodes to FLOAT32. The shim converts to S16_LE (S32_LE if S16 is refused) and writes that. Packed S24_3LE is never opened: `plug` accepts it and `volumioswitch` then fails. `pcm.softvolume` is not assumed to exist. Played time is taken from the PCM we opened (`write_index` − ring − `snd_pcm_delay`), not by scanning `/proc/asound` for another card. Bit-perfect is not possible on this chain.
 
@@ -171,7 +114,7 @@ A flush discards the ring, so both `write_index` and `read_index` reset with it.
 
 **An xrun is `snd_pcm_prepare` with the playhead held.** Closing from the I/O callback SIGSEGV'd Soloist. Resetting the clock to zero was worse than the original stop: `read_index` then advanced only at underruns. The audio ALSA held is gone, so `read_index` becomes `write_index` less what is still in the ring and was never offered. If `prepare` succeeds and `avail` is still dead, that is not an xrun: it is a dead switcher target, and the reopen path above runs. The I/O callback never closes the PCM; reopen is deferred onto the Pulse loop.
 
-Environment names stay `APULSE_*`. They are historical; renaming is a later change. See [`shim/README.md`](shim/README.md).
+Environment names stay `APULSE_*`. They are historical; renaming is a later change. See the shim repository's [`shim/README.md`](https://github.com/foonerd/alsa_soloist_connect/blob/main/shim/README.md).
 
 ---
 
@@ -572,7 +515,7 @@ Please route reports to the project that can act on them.
 | Symptom | Where it belongs |
 |---|---|
 | Plugin behaviour, packaging, install, Volumio integration | this repository |
-| Pulse shim (`libpulse.so.0`) playback, xruns, stop hangs | this repository |
+| Pulse shim (`libpulse.so.0`) playback, xruns, stop hangs | [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect) |
 | Soloist client bugs and crashes | [spotify/soloist issues](https://github.com/spotify/soloist/issues) (issue creation is currently restricted) |
 | Soloist questions, support, feature requests | the [Spotify Developer Community](https://developer.spotify.com/community) thread linked from the Soloist docs |
 | Spotify account, playback rights, Connect behaviour | Spotify support |
@@ -594,8 +537,8 @@ Summary:
 
 | Component | Licence | Redistributed here |
 |---|---|---|
-| This project's code, including the Pulse shim | MIT | yes, source in `shim/` and as `libpulse.so.0` under `soloist_connect/alsa-lib/` |
-| PulseAudio public headers | LGPL-2.1-or-later | yes, build-time only, in `shim/include/pulse/` |
+| This project's code | MIT | yes |
+| Pulse shim (`libpulse.so.0`) | MIT | yes, as `libpulse.so.0` under `soloist_connect/alsa-lib/`; source in [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect) |
 | Spotify Soloist | proprietary, Spotify AB | **no**, downloaded from Spotify's CDN at install time |
 | glibc sideload packages | LGPL-2.1-or-later and Debian terms | no, downloaded from the Debian archive at install time |
 
