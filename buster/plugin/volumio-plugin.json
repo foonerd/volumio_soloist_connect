@@ -1,0 +1,85 @@
+{
+  "id": "soloist_connect",
+  "version": "0.9.15",
+  "type": "music_service",
+  "function": "spotify-connect",
+  "title": "Spotify Soloist Connect",
+  "description": "Best effort build for Volumio 3, offered as-is and tested by the community. Turns Volumio 3 into a Spotify Connect device using Spotify Soloist. Audio goes through pcm.volumio via an in-tree Pulse shim (0.2.13), with no PulseAudio or PipeWire. Requires your own Soloist API key from the Spotify for Developers dashboard. Unofficial and not affiliated with Spotify AB. The Soloist binary is downloaded from Spotify at install time and is not bundled. Installed from the GitHub release, not from the plugin store.",
+  "changelog": "0.9.15: An update no longer turns this plugin on when it was off, which turned off the Spotify plugin in use.",
+  "icon": "fa-spotify",
+  "engines": {
+    "volumio": ">=3 <4",
+    "api": "1"
+  },
+  "arch": [
+    "armhf"
+  ],
+  "permissions": [
+    "playback",
+    "browse-source",
+    "ui:toast",
+    "ui:modal",
+    "plugin:peppy_screensaver.soloistMeteringWanted"
+  ],
+  "system": {
+    "services": [
+      "soloist.service",
+      "soloist-update.service"
+    ],
+    "writes": [
+      "/etc/systemd/system/soloist.service",
+      "/etc/systemd/system/soloist-update.service"
+    ],
+    "binaries": [
+      {
+        "path": "alsa-lib/armhf/libpulse.so.0",
+        "sha256": {
+          "armhf": "89512519b91bb08503b3c884f808be460524f667cfe3e70982cda8c8d6d30be4"
+        }
+      },
+      {
+        "path": "glibc/libc6.deb",
+        "url": {
+          "armhf": "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/g/glibc/libc6_2.41-12+deb13u5_armhf.deb"
+        },
+        "sha256": {
+          "armhf": "2061abc005d078226a3be33e11e2e422f712827833eedd81fae55b203f792604"
+        }
+      },
+      {
+        "path": "glibc/libgcc-s1.deb",
+        "url": {
+          "armhf": "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/g/gcc-14/libgcc-s1_14.2.0-19_armhf.deb"
+        },
+        "sha256": {
+          "armhf": "25910c3a0bce3985e388de445244578b7922dc670c9bba1c8673779b89447873"
+        }
+      },
+      {
+        "path": "glibc/libstdc++6.deb",
+        "url": {
+          "armhf": "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/g/gcc-14/libstdc++6_14.2.0-19_armhf.deb"
+        },
+        "sha256": {
+          "armhf": "9c82eecc30961a3da3e062c0dba8ce076736059f4b8e7794c803985e75aea48b"
+        }
+      },
+      {
+        "path": "glibc/libatomic1.deb",
+        "url": {
+          "armhf": "https://snapshot.debian.org/archive/debian/20261215T000000Z/pool/main/g/gcc-14/libatomic1_14.2.0-19_armhf.deb"
+        },
+        "sha256": {
+          "armhf": "e4a4dc17913ded43f2a8571f9c8c214d05534632fc5a41705d6b39acd8d5f4a4"
+        }
+      }
+    ]
+  },
+  "network": [
+    "soloist-builds.spotifycdn.com",
+    "*.spotify.com",
+    "*.spotifycdn.com",
+    "*.scdn.co"
+  ],
+  "license": "MIT"
+}

@@ -19,8 +19,10 @@ for f in soloist_connect/*.sh buster/plugin/*.sh scripts/*.sh build-matrix.sh do
 done
 
 echo "check: json"
-for f in soloist_connect/package.json soloist_connect/UIConfig.json soloist_connect/config.json \
-         soloist_connect/i18n/*.json buster/plugin/package.json; do
+for f in soloist_connect/package.json soloist_connect/volumio-plugin.json \
+         soloist_connect/UIConfig.json soloist_connect/config.json \
+         soloist_connect/i18n/*.json buster/plugin/package.json \
+         buster/plugin/volumio-plugin.json; do
   node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$f"
 done
 
@@ -44,17 +46,17 @@ echo "check: shim release pin"
 scripts/shim-release.sh verify
 
 echo "check: javascript"
-for f in soloist_connect/index.js soloist_connect/test/*.js; do
+for f in soloist_connect/index.js soloist_connect/stay-disabled.js soloist_connect/test/*.js; do
   node --check "$f"
 done
 
 echo "check: tests"
-# The suite loads index.js, which needs the runtime dependencies. They are
-# installed here for the test run only, into the gitignored node_modules of
-# the working tree; nothing of this reaches a zip. --production is the
-# spelling npm 6 (Node 14) and npm 10 (Node 20) both accept.
-if [ ! -d soloist_connect/node_modules/kew ]; then
-  ( cd soloist_connect && npm install --production --no-audit --no-fund --loglevel=error >/dev/null )
+# The suite loads index.js. kew and ws are runtime dependencies; v-conf is a
+# devDependency because the plugin loads Volumio's copy. They are installed
+# here for the test run only, into the gitignored node_modules of the working
+# tree; nothing of this reaches a zip.
+if [ ! -d soloist_connect/node_modules/kew ] || [ ! -d soloist_connect/node_modules/v-conf ]; then
+  ( cd soloist_connect && npm install --no-audit --no-fund --loglevel=error >/dev/null )
 fi
 ( cd soloist_connect && node test/queue-mode.test.js | grep -v '^PASS ' )
 
