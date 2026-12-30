@@ -17,6 +17,8 @@
   "API_KEY_DOC": "developer.spotify.com > Dashboard > Spotify Soloist API Key에서 자신의 키를 만드세요. 키를 만들려면 Premium 계정이 필요합니다. 비밀로 유지하세요.",
   "RETAIN_API_KEY": "플러그인을 제거해도 토큰 유지",
   "RETAIN_API_KEY_DOC": "플러그인을 제거한 뒤에도 이 기기에서 API 키와 페어링된 Spotify 세션을 유지하여 다시 설치할 때 키나 페어링을 다시 하지 않아도 됩니다. 끄면 제거 시 둘 다 지워집니다.",
+  "DEVICE_NAME": "기기 이름",
+  "DEVICE_NAME_DOC": "Spotify 앱 기기 목록에 표시되는 이름입니다. 처음에는 시스템 설정의 플레이어 이름입니다. 칸을 비우면 그 이름으로 돌아갑니다. 저장하면 Soloist가 다시 시작됩니다.",
   "INITIAL_VOLUME": "초기 볼륨 (0-100)",
   "INITIAL_VOLUME_DOC": "Soloist가 시작될 때 Connect 볼륨 (0-100). Volumio 믹서에 반영됩니다. 시작 시 볼륨 맞춤이 켜져 있으면 사용하지 않으며, Volumio에 믹서가 없을 때만 대체값입니다. 출력 트림이 없으면 스트림은 최대 진폭을 유지합니다.",
   "ALIGN_VOLUME": "시작 시 볼륨 맞춤",

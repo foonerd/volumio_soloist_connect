@@ -17,6 +17,8 @@
   "API_KEY_DOC": "Napravi sopstveni ključ na developer.spotify.com > Dashboard > Spotify Soloist API Key. Za izradu ključa potreban je Premium nalog. Drži ga tajnim.",
   "RETAIN_API_KEY": "Zadrži token kad se dodatak ukloni",
   "RETAIN_API_KEY_DOC": "Posle deinstalacije zadržava API ključ i upareni Spotify sesiju na ovom uređaju, da pri ponovnoj instalaciji ne moraš unositi ključ ni ponovo uparivati. Isključeno oba briše pri deinstalaciji.",
+  "DEVICE_NAME": "Ime uređaja",
+  "DEVICE_NAME_DOC": "Ime prikazano na listi uređaja Spotify aplikacije. Počinje imenom plejera iz sistemskih podešavanja. Ispraznite polje da se ponovo koristi to ime. Čuvanje ponovo pokreće Soloist.",
   "INITIAL_VOLUME": "Početna jačina (0-100)",
   "INITIAL_VOLUME_DOC": "Connect jačina kada se Soloist pokrene (0-100). Ogledalo je na Volumio mikser. Ne koristi se kada je usklađivanje jačine pri pokretanju uključeno, osim kao rezerva ako Volumio nema mikser. Bez izlaznog podrezivanja tok drži punu amplitudu.",
   "ALIGN_VOLUME": "Uskladi jačinu pri pokretanju",

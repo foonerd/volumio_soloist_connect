@@ -50,7 +50,7 @@ It belongs to the account that generated it and must not be shared.
 
 ## Settings
 
-Saving restarts Soloist only when something it reads at start changed: the token, the sound settings, the cache and the output buffer. The rest applies at once. Sections with nothing to act on, such as **Convert playlist** without a playlist to convert, are left out. The settings that rarely need a change are under **Advanced**, behind **Show advanced settings**.
+Saving restarts Soloist only when something it reads at start changed: the token, the device name, the sound settings, the cache and the output buffer. The rest applies at once. Sections with nothing to act on, such as **Convert playlist** without a playlist to convert, are left out. The settings that rarely need a change are under **Advanced**, behind **Show advanced settings**.
 
 | Setting | Section | Default | Notes |
 |---|---|---|---|
@@ -67,6 +67,7 @@ Saving restarts Soloist only when something it reads at start changed: the token
 | Loudness normalization | Sound | on | Spotify's own track-to-track matching. Off leaves the original track level. Not Output Trim. Saving restarts. The engine has no official switch; the plugin writes the prefs key at spawn. |
 | Crossfade | Sound | off | Spotify's own fade between consecutive tracks. Off is a hard cut. Not Output buffer. Saving restarts. The engine has no official switch; the plugin writes the prefs keys at spawn. |
 | Crossfade time (ms) | Sound | 2000 | 1000 to 12000. Used only when Crossfade is on. Below 1000 does nothing. Saving restarts. |
+| Device Name | Advanced | player name | The name in Spotify's device list. The field shows the player name from System settings. A saved change is the name Spotify shows. Clear the field to use the player name again. Saving restarts. |
 | Output Buffer (ms) | Advanced | 500 | 100 to 2000. How much audio is buffered ahead of the DAC. Saving restarts. |
 | Cache location | Advanced | Disk | **Disk** survives a reboot. **RAM** takes writes off a slow SD card, costs that much memory, and is emptied on every reboot and daemon restart. Saving restarts. |
 | Cache size (MB) | Advanced | 1024 | `0` means no limit. Other values must be 100 or more. In RAM mode the size is capped to what the board can spare. Saving restarts. |
@@ -191,8 +192,8 @@ At lossless the plugin buffers half a second of audio before the DAC, which is w
 **The Soloist binary is not part of this package.**
 It is downloaded from Spotify's official CDN during install, because Spotify does not permit redistributing it.
 
-**The device has the name of the player.**
-Spotify shows the name set in Volumio's System settings, and follows it when it changes. The separate name setting of the versions before 0.9.12 is gone.
+**The device has the name of the player, unless Advanced sets another.**
+Spotify shows the name set in Volumio's System settings, and follows it when it changes. **Device Name** under Advanced starts as that player name. Save a different name and Spotify shows that name. Clear the field and the player name is used again.
 
 **A RAM cache is emptied on every restart.**
 That is what it is: memory, not storage. A save that restarts the daemon discards the cache too, and the next track is downloaded again. RAM is worth choosing when the boot medium is slow, not otherwise.

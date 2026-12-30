@@ -17,6 +17,8 @@
   "API_KEY_DOC": "Wygeneruj własny klucz na developer.spotify.com > Dashboard > Spotify Soloist API Key. Do wygenerowania klucza potrzebne jest konto Premium. Trzymaj go w tajemnicy.",
   "RETAIN_API_KEY": "Zachowaj token po usunięciu wtyczki",
   "RETAIN_API_KEY_DOC": "Zachować klucz API i sparowaną sesję Spotify na tym urządzeniu po odinstalowaniu wtyczki, żeby ponowna instalacja nie wymagała klucza ani parowania. Wyłącz, aby przy odinstalowaniu usunąć wszystko.",
+  "DEVICE_NAME": "Nazwa urządzenia",
+  "DEVICE_NAME_DOC": "Nazwa na liście urządzeń aplikacji Spotify. Na początku to nazwa odtwarzacza z ustawień systemu. Wyczyść pole, aby znów używać tej nazwy. Zapis restartuje Soloist.",
   "INITIAL_VOLUME": "Głośność początkowa (0-100)",
   "INITIAL_VOLUME_DOC": "Głośność Connect przy starcie Soloist (0-100). Odwzorowana na mikser Volumio. Nieużywana, gdy Wyrównaj głośność przy starcie jest włączone, poza zapasem gdy Volumio nie ma miksera. Strumień zostaje pełną skalą, chyba że ustawiono przycięcie wyjścia.",
   "ALIGN_VOLUME": "Wyrównaj głośność przy starcie",

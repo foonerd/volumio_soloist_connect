@@ -17,6 +17,8 @@
   "API_KEY_DOC": "Opret din egen nøgle på developer.spotify.com > Dashboard > Spotify Soloist API Key. En Premium-konto kræves for at oprette nøglen. Hold den hemmelig.",
   "RETAIN_API_KEY": "Behold tokenet, når pluginet fjernes",
   "RETAIN_API_KEY_DOC": "Behold API-nøglen og den parrede Spotify-session på denne enhed efter afinstallation, så du ikke skal indtaste nøglen eller pare igen ved geninstallation. Fra rydder begge ved afinstallation.",
+  "DEVICE_NAME": "Enhedsnavn",
+  "DEVICE_NAME_DOC": "Navnet der vises i Spotify-appens enhedsliste. Det starter som afspillerens navn fra systemindstillingerne. Tøm feltet for at bruge det navn igen. Gem genstarter Soloist.",
   "INITIAL_VOLUME": "Startlydstyrke (0-100)",
   "INITIAL_VOLUME_DOC": "Connect-lydstyrke når Soloist starter (0-100). Spejles til Volumio-mixeren. Bruges ikke når tilpas lydstyrke ved start er til, undtagen som reserve hvis Volumio ikke har en mixer. Uden udgangsjustering holder strømmen fuld amplitude.",
   "ALIGN_VOLUME": "Tilpas lydstyrke ved start",

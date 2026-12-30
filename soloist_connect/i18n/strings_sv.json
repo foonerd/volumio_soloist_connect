@@ -17,6 +17,8 @@
   "API_KEY_DOC": "Skapa en egen nyckel på developer.spotify.com > Dashboard > Spotify Soloist API Key. Ett Premium-konto krävs för att skapa nyckeln. Håll den hemlig.",
   "RETAIN_API_KEY": "Behåll token när tillägget tas bort",
   "RETAIN_API_KEY_DOC": "Behåll API-nyckeln och den parade Spotify-sessionen på den här enheten efter avinstallation så att du inte behöver mata in nyckeln eller para igen vid ominstallation. Av rensar båda vid avinstallation.",
+  "DEVICE_NAME": "Enhetsnamn",
+  "DEVICE_NAME_DOC": "Namnet som syns i Spotify-appens enhetslista. Det börjar som spelarnamnet från systeminställningarna. Töm fältet för att använda det namnet igen. Spara startar om Soloist.",
   "INITIAL_VOLUME": "Startvolym (0-100)",
   "INITIAL_VOLUME_DOC": "Connect-volym när Soloist startar (0-100). Speglas till Volumio-mixern. Används inte när anpassa volym vid start är på, utom som reserv om Volumio saknar mixer. Utan utgångstrim håller strömmen full amplitud.",
   "ALIGN_VOLUME": "Anpassa volym vid start",

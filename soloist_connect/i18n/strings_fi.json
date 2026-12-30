@@ -17,6 +17,8 @@
   "API_KEY_DOC": "Luo oma avain osoitteessa developer.spotify.com > Dashboard > Spotify Soloist API Key. Avaimen luonti vaatii Premium-tilin. Pidä se salassa.",
   "RETAIN_API_KEY": "Säilytä tunnus, kun lisäosa poistetaan",
   "RETAIN_API_KEY_DOC": "Säilytä API-avain ja paritettu Spotify-istunto tällä laitteella poiston jälkeen, jotta et joudu syöttämään avainta tai parittamaan uudelleen asennuksessa. Pois tyhjentää molemmat poistossa.",
+  "DEVICE_NAME": "Laitteen nimi",
+  "DEVICE_NAME_DOC": "Nimi, joka näkyy Spotify-sovelluksen laitelistassa. Se alkaa soittimen nimellä järjestelmäasetuksista. Tyhjennä kenttä, niin soittimen nimi palaa. Tallennus käynnistää Soloistin uudelleen.",
   "INITIAL_VOLUME": "Aloitusäänenvoimakkuus (0-100)",
   "INITIAL_VOLUME_DOC": "Connect-äänenvoimakkuus, kun Soloist käynnistyy (0-100). Peilataan Volumion mikseriin. Ei käytössä, kun kohdista äänenvoimakkuus käynnistyksessä on päällä, paitsi varana jos Volumiolla ei ole mikseriä. Ilman lähtösäätöä virta pysyy täydessä amplitudissa.",
   "ALIGN_VOLUME": "Kohdista äänenvoimakkuus käynnistyksessä",

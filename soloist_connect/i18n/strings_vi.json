@@ -17,6 +17,8 @@
   "API_KEY_DOC": "Tạo khóa riêng tại developer.spotify.com > Dashboard > Spotify Soloist API Key. Cần tài khoản Premium để tạo khóa. Giữ bí mật.",
   "RETAIN_API_KEY": "Giữ token khi gỡ plugin",
   "RETAIN_API_KEY_DOC": "Giữ khóa API và phiên Spotify đã ghép trên thiết bị này sau khi gỡ, để khi cài lại không phải nhập khóa hay ghép lại. Tắt thì xóa cả hai khi gỡ.",
+  "DEVICE_NAME": "Tên thiết bị",
+  "DEVICE_NAME_DOC": "Tên hiện trong danh sách thiết bị của ứng dụng Spotify. Ban đầu là tên máy phát từ Cài đặt hệ thống. Xóa trống ô để dùng lại tên đó. Lưu sẽ khởi động lại Soloist.",
   "INITIAL_VOLUME": "Âm lượng ban đầu (0-100)",
   "INITIAL_VOLUME_DOC": "Âm lượng Connect khi Soloist khởi động (0-100). Được phản chiếu sang bộ trộn Volumio. Không dùng khi căn âm lượng lúc khởi động bật, trừ khi Volumio không có bộ trộn thì dùng dự phòng. Không có chỉnh đầu ra thì luồng giữ biên độ đầy.",
   "ALIGN_VOLUME": "Căn âm lượng lúc khởi động",

@@ -17,6 +17,8 @@
   "API_KEY_DOC": "Maak je eigen sleutel op developer.spotify.com > Dashboard > Spotify Soloist API Key. Voor de sleutel is een Premium-account nodig. Houd hem geheim.",
   "RETAIN_API_KEY": "Token bewaren als de plugin wordt verwijderd",
   "RETAIN_API_KEY_DOC": "API-sleutel en gekoppelde Spotify-sessie op dit apparaat houden als de plugin wordt verwijderd, zodat herinstallatie geen sleutel of koppeling opnieuw vraagt. Zet uit om bij verwijderen alles te wissen.",
+  "DEVICE_NAME": "Apparaatnaam",
+  "DEVICE_NAME_DOC": "De naam in de apparatenlijst van de Spotify-app. Die begint als de spelernaam uit de systeeminstellingen. Maak het veld leeg om die naam weer te gebruiken. Opslaan herstart Soloist.",
   "INITIAL_VOLUME": "Startvolume (0-100)",
   "INITIAL_VOLUME_DOC": "Connect-volume wanneer Soloist start (0-100). Gespiegeld naar de Volumio-mixer. Ongebruikt als Volume bij start uitlijnen aan staat, behalve als nood als Volumio geen mixer heeft. De stream blijft vol niveau tenzij Uitgangstrim is gezet.",
   "ALIGN_VOLUME": "Volume bij start uitlijnen",

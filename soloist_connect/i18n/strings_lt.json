@@ -17,6 +17,8 @@
   "API_KEY_DOC": "Sukurkite savo raktą developer.spotify.com > Dashboard > Spotify Soloist API Key. Raktui sukurti reikia Premium paskyros. Laikykite jį paslaptyje.",
   "RETAIN_API_KEY": "Palikti prieigos raktą pašalinus papildinį",
   "RETAIN_API_KEY_DOC": "Po pašalinimo palieka API raktą ir susietą Spotify seansą šiame įrenginyje, kad diegiant iš naujo nereikėtų vėl įvesti rakto ar susieti. Išjungta abu išvalo šalinant.",
+  "DEVICE_NAME": "Įrenginio pavadinimas",
+  "DEVICE_NAME_DOC": "Pavadinimas, rodomas Spotify programos įrenginių sąraše. Pradžioje tai grotuvo vardas iš sistemos nustatymų. Išvalius lauką vėl naudojamas tas vardas. Išsaugojus Soloist paleidžiamas iš naujo.",
   "INITIAL_VOLUME": "Pradinis garsumas (0-100)",
   "INITIAL_VOLUME_DOC": "Connect garsumas, kai Soloist paleidžiamas (0-100). Atspindimas į Volumio maišytuvą. Nenaudojama, kai garsumo sulyginimas paleidžiant įjungtas, išskyrus atsargą, jei Volumio neturi maišytuvo. Be išėjimo apkirpimo srautas lieka pilnos amplitudės.",
   "ALIGN_VOLUME": "Sulyginti garsumą paleidžiant",

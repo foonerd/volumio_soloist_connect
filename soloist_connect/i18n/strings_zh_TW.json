@@ -17,6 +17,8 @@
   "API_KEY_DOC": "在 developer.spotify.com > Dashboard > Spotify Soloist API Key 產生自己的金鑰。產生金鑰需要 Premium 帳戶。請保密。",
   "RETAIN_API_KEY": "移除外掛時保留權杖",
   "RETAIN_API_KEY_DOC": "解除安裝外掛後仍在本機保留 API 金鑰與已配對的 Spotify 工作階段，重裝時不必再輸入金鑰或配對。關閉則解除安裝時全部清除。",
+  "DEVICE_NAME": "裝置名稱",
+  "DEVICE_NAME_DOC": "在 Spotify 應用程式裝置清單中顯示的名稱。開始時是系統設定中的播放器名稱。清空該欄會重新使用該名稱。儲存會重新啟動 Soloist。",
   "INITIAL_VOLUME": "初始音量 (0-100)",
   "INITIAL_VOLUME_DOC": "Soloist 啟動時的 Connect 音量 (0-100)。鏡像到 Volumio 混音器。若啟動時對齊音量已開則不用，除非 Volumio 沒有混音器時作為後備。未設輸出微調時，串流保持滿幅度。",
   "ALIGN_VOLUME": "啟動時對齊音量",

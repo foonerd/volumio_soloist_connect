@@ -17,6 +17,8 @@
   "API_KEY_DOC": "developer.spotify.com > Dashboard > Spotify Soloist API Key üzerinde kendi anahtarınızı oluşturun. Anahtar oluşturmak için Premium hesap gerekir. Gizli tutun.",
   "RETAIN_API_KEY": "Eklenti kaldırılırsa token'ı sakla",
   "RETAIN_API_KEY_DOC": "Eklentiyi kaldırdıktan sonra API anahtarını ve eşlenmiş Spotify oturumunu bu cihazda tutar, yeniden kurulumda anahtarı girmeniz veya yeniden eşlemeniz gerekmez. Kapalı, kaldırmada ikisini de siler.",
+  "DEVICE_NAME": "Cihaz adı",
+  "DEVICE_NAME_DOC": "Spotify uygulamasının cihaz listesinde görünen ad. Sistem ayarlarındaki oynatıcı adıyla başlar. Alanı boşaltırsanız o ad yeniden kullanılır. Kaydetmek Soloist'i yeniden başlatır.",
   "INITIAL_VOLUME": "Başlangıç ses düzeyi (0-100)",
   "INITIAL_VOLUME_DOC": "Soloist başladığında Connect ses düzeyi (0-100). Volumio karıştırıcısına yansır. Başlangıçta sesi hizala açıksa kullanılmaz, Volumio'da karıştırıcı yoksa yedek olarak kullanılır. Çıkış kırpma yoksa akış tam genlikte kalır.",
   "ALIGN_VOLUME": "Başlangıçta sesi hizala",

@@ -17,6 +17,8 @@
   "API_KEY_DOC": "developer.spotify.com > Dashboard > Spotify Soloist API Key で自分のキーを作る。キーの発行には Premium アカウントが必要です。秘密にしてください。",
   "RETAIN_API_KEY": "プラグインを削除してもトークンを残す",
   "RETAIN_API_KEY_DOC": "プラグインを外しても、この機器の API キーとペア済み Spotify セッションを残す。再インストールでキーやペアをやり直さなくてよい。オフにするとアンインストールですべて消えます。",
+  "DEVICE_NAME": "デバイス名",
+  "DEVICE_NAME_DOC": "Spotify アプリのデバイス一覧に出る名前。最初はシステム設定のプレーヤー名です。欄を空にするとその名前に戻ります。保存すると Soloist が再起動します。",
   "INITIAL_VOLUME": "初期音量 (0-100)",
   "INITIAL_VOLUME_DOC": "Soloist 起動時の Connect 側音量 (0-100)。Volumio のミキサーに写します。起動時に音量を合わせるがオンのときは使いません。Volumio にミキサーがないときの予備だけ例外。出力トリムを付けない限りストリームはフルスケールのままです。",
   "ALIGN_VOLUME": "起動時に音量を合わせる",

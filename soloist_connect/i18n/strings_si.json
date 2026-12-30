@@ -17,6 +17,8 @@
   "API_KEY_DOC": "developer.spotify.com > Dashboard > Spotify Soloist API Key hi obema yathurak sadanna. yathura sadimata Premium ginumak awashyayi. rahasigathawa thabanna.",
   "RETAIN_API_KEY": "plugin eka iwath kalath token eka thabaganna",
   "RETAIN_API_KEY_DOC": "pluginaya iwath kala pasuth me upangaye API yathura saha yugala kala Spotify sasiya thabayi, nawatha sthapanayedi yathura athulath kirima ho yugala kirima awashya nowe. off nam iwath kirimedi dekama makayi.",
+  "DEVICE_NAME": "upanga nama",
+  "DEVICE_NAME_DOC": "Spotify yedume upanga layisthuwe penena nama. muladi paddhathi sakesum walin player name eka. kshethraya his kaloth e nama nawatha yaweyi. save kalama Soloist nawatha arambayi.",
   "INITIAL_VOLUME": "arambhaka shabda mattama (0-100)",
   "INITIAL_VOLUME_DOC": "Soloist arambha wana wita Connect shabda mattama (0-100). Volumio mishrakayata pilibimbu we. arambhayedi shabdaya pelagaswima on nam bhawitha nowe, Volumio hi mishrakayak nathi wita pamanak upasthayaki. prathidana sirumaruwak nathi wita prawahaya sampurna wistharaye rende.",
   "ALIGN_VOLUME": "arambhayedi shabdaya pelagaswanna",

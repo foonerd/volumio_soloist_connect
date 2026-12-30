@@ -17,6 +17,8 @@
   "API_KEY_DOC": "Créez votre clé sur developer.spotify.com > Dashboard > Spotify Soloist API Key. Un compte Premium est requis pour la générer. Gardez-la secrète.",
   "RETAIN_API_KEY": "Conserver le jeton si je supprime le plugin",
   "RETAIN_API_KEY_DOC": "Garder la clé API et la session Spotify appariée sur cet appareil si le greffon est désinstallé, pour qu'une réinstallation n'exige ni la clé ni un nouvel appariement. Désactiver pour tout effacer à la désinstallation.",
+  "DEVICE_NAME": "Nom de l'appareil",
+  "DEVICE_NAME_DOC": "Le nom affiché dans la liste d'appareils de l'application Spotify. Il commence par le nom du lecteur dans les réglages système. Vider le champ pour reprendre ce nom. Enregistrer redémarre Soloist.",
   "INITIAL_VOLUME": "Volume initial (0-100)",
   "INITIAL_VOLUME_DOC": "Volume côté Connect au démarrage de Soloist (0-100). Recopié sur le mixeur Volumio. Inutilisé si Aligner le volume au démarrage est activé, sauf secours si Volumio n'a pas de mixeur. Le flux reste à pleine échelle sauf si le décalage de sortie est réglé.",
   "ALIGN_VOLUME": "Aligner le volume au démarrage",

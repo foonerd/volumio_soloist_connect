@@ -17,6 +17,8 @@
   "API_KEY_DOC": "Vytvořte si vlastní klíč na developer.spotify.com > Dashboard > Spotify Soloist API Key. K vytvoření klíče je potřeba účet Premium. Uchovávejte ho v tajnosti.",
   "RETAIN_API_KEY": "Ponechat token při odebrání pluginu",
   "RETAIN_API_KEY_DOC": "Po odinstalaci ponechá klíč API a spárovanou relaci Spotify na tomto zařízení, abyste při opětovné instalaci nemuseli zadávat klíč ani párovat. Vypnuto obojí při odinstalaci vymaže.",
+  "DEVICE_NAME": "Název zařízení",
+  "DEVICE_NAME_DOC": "Název zobrazený v seznamu zařízení aplikace Spotify. Začíná jménem přehrávače z nastavení systému. Vyprázdněním pole se znovu použije toto jméno. Uložení restartuje Soloist.",
   "INITIAL_VOLUME": "Počáteční hlasitost (0-100)",
   "INITIAL_VOLUME_DOC": "Hlasitost Connect při spuštění Soloist (0-100). Zrcadlí se do směšovače Volumio. Nepoužije se, když je sladění hlasitosti při startu zapnuté, kromě zálohy pokud Volumio nemá směšovač. Bez ořezu výstupu proud drží plnou amplitudu.",
   "ALIGN_VOLUME": "Sladit hlasitost při startu",

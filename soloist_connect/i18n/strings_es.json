@@ -17,6 +17,8 @@
   "API_KEY_DOC": "Genere su clave en developer.spotify.com > Dashboard > Spotify Soloist API Key. Hace falta una cuenta Premium para crearla. Manténgala en secreto.",
   "RETAIN_API_KEY": "Conservar el token si quito el plugin",
   "RETAIN_API_KEY_DOC": "Conservar la clave API y la sesión de Spotify emparejada en este aparato si se desinstala el complemento, para que reinstalar no pida de nuevo la clave ni el emparejamiento. Desactívelo para borrar todo al desinstalar.",
+  "DEVICE_NAME": "Nombre del aparato",
+  "DEVICE_NAME_DOC": "El nombre que aparece en la lista de aparatos de la aplicación Spotify. Empieza como el nombre del reproductor de los ajustes del sistema. Vacía el campo para volver a usar ese nombre. Al guardar se reinicia Soloist.",
   "INITIAL_VOLUME": "Volumen inicial (0-100)",
   "INITIAL_VOLUME_DOC": "Volumen de Connect cuando arranca Soloist (0-100). Se refleja en el mezclador de Volumio. No se usa si Alinear volumen al arrancar está activado, salvo como reserva si Volumio no tiene mezclador. El flujo sigue a escala completa salvo que esté el recorte de salida.",
   "ALIGN_VOLUME": "Alinear volumen al arrancar",

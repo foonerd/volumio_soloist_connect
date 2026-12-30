@@ -3,6 +3,10 @@
     "type": "string",
     "value": ""
   },
+  "device_name": {
+    "type": "string",
+    "value": ""
+  },
   "initial_volume": {
     "type": "number",
     "value": 50

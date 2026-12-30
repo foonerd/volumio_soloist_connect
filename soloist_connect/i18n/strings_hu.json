@@ -17,6 +17,8 @@
   "API_KEY_DOC": "Saját kulcsot a developer.spotify.com > Dashboard > Spotify Soloist API Key oldalon hozzon létre. A kulcshoz Premium fiók kell. Tartsa titokban.",
   "RETAIN_API_KEY": "A token megtartása a bővítmény eltávolításakor",
   "RETAIN_API_KEY_DOC": "Eltávolítás után is megtartja az API-kulcsot és a párosított Spotify-munkamenetet ezen az eszközön, hogy újratelepítéskor ne kelljen újra megadni a kulcsot vagy párosítani. Ki esetén eltávolításkor mindkettő törlődik.",
+  "DEVICE_NAME": "Eszköznév",
+  "DEVICE_NAME_DOC": "A Spotify alkalmazás eszközlistájában megjelenő név. A rendszerbeállítások lejátszónevével indul. A mező ürítése újra azt a nevet használja. A mentés újraindítja a Soloistot.",
   "INITIAL_VOLUME": "Kezdő hangerő (0-100)",
   "INITIAL_VOLUME_DOC": "Connect hangerő a Soloist indulásakor (0-100). A Volumio keverőre tükröződik. Nem használatos, ha a hangerő igazítása induláskor be van kapcsolva, kivéve tartalékként, ha a Volumiónak nincs keverője. Kimeneti vágás nélkül a folyam teljes amplitúdón marad.",
   "ALIGN_VOLUME": "Hangerő igazítása induláskor",

@@ -379,6 +379,7 @@
       "saveButton": {
         "label": "TRANSLATE.SAVE",
         "data": [
+          "device_name",
           "buffer_ms",
           "cache_location",
           "cache_size_mb",
@@ -396,6 +397,18 @@
           "element": "switch",
           "label": "TRANSLATE.SHOW_ADVANCED",
           "value": false
+        },
+        {
+          "id": "device_name",
+          "element": "input",
+          "type": "text",
+          "label": "TRANSLATE.DEVICE_NAME",
+          "doc": "TRANSLATE.DEVICE_NAME_DOC",
+          "value": "",
+          "visibleIf": {
+            "field": "show_advanced",
+            "value": true
+          }
         },
         {
           "id": "buffer_ms",

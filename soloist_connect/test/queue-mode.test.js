@@ -101,6 +101,7 @@ function writablePlugin(config, backupDir) {
   const settings = Object.assign({
     api_key: 'spak_test',
     retain_api_key: true,
+    device_name: '',
     initial_volume: 50,
     align_volume: false,
     output_trim_db: 0,
@@ -691,7 +692,7 @@ async function main() {
   {
     const p = newPlugin();
     const stored = {
-      api_key: 'k', initial_volume: 50,
+      api_key: 'k', device_name: '', initial_volume: 50,
       cache_size_mb: 1024, cache_location: 'disk', buffer_ms: 500,
       output_trim_db: 0, verbose_logging: false, align_volume: false,
       loudness_normalization: true, crossfade: false, crossfade_ms: 2000,
@@ -705,6 +706,8 @@ async function main() {
       p.daemonSettingsChanged(Object.assign(same, { queue_fetch_ms: 1000 })) === false);
     check('a daemon setting does restart',
       p.daemonSettingsChanged(Object.assign({}, stored, { buffer_ms: 400 })) === true);
+    check('a custom device name does restart',
+      p.daemonSettingsChanged(Object.assign({}, stored, { device_name: 'Kitchen' })) === true);
     check('align volume on restarts',
       p.daemonSettingsChanged(Object.assign({}, stored, { align_volume: true })) === true);
     check('initial volume change restarts when align is off',
@@ -729,7 +732,7 @@ async function main() {
   {
     const p = newPlugin();
     const stored = {
-      api_key: 'k', initial_volume: 35,
+      api_key: 'k', device_name: '', initial_volume: 35,
       cache_size_mb: 1024, cache_location: 'disk', buffer_ms: 300,
       output_trim_db: 4, verbose_logging: true, loudness_normalization: true,
       crossfade: false, crossfade_ms: 2000,
@@ -1872,8 +1875,8 @@ async function main() {
       check('crafted peppy_metering in backup is ignored',
         p.config.get('peppy_metering') === true);
       check('crafted backup still applies the settings', p.config.get('initial_volume') === 50);
-      check('the device name of a backup made before 0.9.12 is ignored',
-        p.config.get('device_name') === undefined);
+      check('a backup that carries a device name applies it',
+        p.config.get('device_name') === 'FromBak');
     }
 
     {
@@ -2536,6 +2539,43 @@ async function main() {
     p.onRename('Motivo');
     p.isRunning = true;
 
+    // Advanced shows the player name until a custom name is saved, and again
+    // when that name is cleared. Saving the shown player name does not store it.
+    const named = () => {
+      const shared = { 'system.name': 'Motivo', language_code: 'en' };
+      const q = writablePlugin({ api_key: 'spak_test', device_name: '' });
+      q.commandRouter.sharedVars = { get: (key) => shared[key] };
+      q.isRunning = true;
+      q.hasApiKey = () => true;
+      return { q, shared };
+    };
+    reset();
+    let n = named();
+    check('with no custom name the field and Spotify use the player name',
+      n.q.playerName() === 'Motivo');
+    let saved = n.q.validateSettings({ device_name: 'Motivo' });
+    check('saving the shown player name stores no custom name',
+      saved.ok && saved.values.device_name === '');
+    saved = n.q.validateSettings({ device_name: 'Kitchen' });
+    check('a changed name is stored', saved.ok && saved.values.device_name === 'Kitchen');
+    n.q.applyValidatedSettings(saved.values);
+    check('after changing, Spotify uses the changed name', n.q.playerName() === 'Kitchen');
+    reset();
+    n.q.onPlayerRenamed();
+    n.shared['system.name'] = 'Salotto';
+    n.q.onPlayerRenamed();
+    check('a System rename leaves a custom name alone',
+      n.q.playerName() === 'Kitchen' && !logs.includes('startDaemon'));
+    saved = n.q.validateSettings({ device_name: '' });
+    check('clearing the field stores no custom name',
+      saved.ok && saved.values.device_name === '');
+    n.q.applyValidatedSettings(saved.values);
+    check('once removed, the player name is used again', n.q.playerName() === 'Salotto');
+    reset();
+    n.q.onPlayerRenamed();
+    check('after the custom name is removed, a System rename restarts',
+      logs.includes('startDaemon'));
+
     reset();
     p.submitApiKey({ api_key: 'spak_Abc-123_x' });
     check('the same token sent again is answered at once',
@@ -2613,6 +2653,16 @@ async function main() {
     const unposted = Object.keys(defaults)
       .filter((k) => !['peppy_metering', 'stopped_plugins'].includes(k) && !posted.includes(k));
     check('every setting is on the page', unposted.length === 0, unposted.join());
+    const advanced = conf.sections.find((s) => s.id === 'soloist_advanced').content.map((c) => c.id);
+    check('Device Name is the first Advanced field, above Output Buffer',
+      advanced[0] === 'show_advanced' && advanced[1] === 'device_name' && advanced[2] === 'buffer_ms',
+      advanced.join());
+    const locales = fs.readdirSync(path.join(__dirname, '..', 'i18n')).filter((f) => f.startsWith('strings_'));
+    const missingName = locales.filter((f) => {
+      const s = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'i18n', f), 'utf8'));
+      return !s.DEVICE_NAME || !s.DEVICE_NAME_DOC;
+    });
+    check('every locale names the device name field', missingName.length === 0, missingName.join());
     check('Soloist updates itself by default', defaults.auto_update_binary.value === true);
     fs.rmSync(dir, { recursive: true, force: true });
   }

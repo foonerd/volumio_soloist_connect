@@ -17,6 +17,8 @@
   "API_KEY_DOC": "Generate your own key at developer.spotify.com > Dashboard > Spotify Soloist API Key. A Premium account is required to generate the key. Keep it secret.",
   "RETAIN_API_KEY": "Keep the token when the plugin is removed",
   "RETAIN_API_KEY_DOC": "Keep your API key and paired Spotify session on this device if the plugin is uninstalled, so reinstalling does not require re-entering the key or pairing again. Turn this off to erase everything on uninstall.",
+  "DEVICE_NAME": "Device Name",
+  "DEVICE_NAME_DOC": "The name shown in the Spotify app's device list. It starts as the player name from System settings. Clear the field to use that player name again. Saving restarts Soloist.",
   "INITIAL_VOLUME": "Initial Volume (0-100)",
   "INITIAL_VOLUME_DOC": "Connect-side volume when Soloist starts (0-100). Mirrored to the Volumio mixer. Unused when Align volume on start is on, except as a fallback if Volumio has no mixer. The stream stays full scale unless Output Trim is set.",
   "ALIGN_VOLUME": "Align volume on start",

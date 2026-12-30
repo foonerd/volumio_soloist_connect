@@ -43,6 +43,7 @@ const SETTINGS_BACKUP_NAME_RE = /^[A-Za-z0-9._ -]{1,64}$/;
 // Stored settings only. peppy_metering is Peppy's, not this page.
 // api_key is added only when retain_api_key is on.
 const SETTINGS_BACKUP_KEYS = [
+  'device_name',
   'retain_api_key',
   'initial_volume',
   'align_volume',
@@ -275,6 +276,13 @@ SoloistConnect.prototype.restoreRetainedApiKey = function () {
 
   this.logger.info('SoloistConnect: restoring retained API key from ' + ENV_FILE);
   this.config.set('api_key', key);
+
+  const name = env.match(/^DEVICE_NAME="((?:[^"\\]|\\.)*)"$/m);
+  if (!name) return;
+  const deviceName = name[1].replace(/\\(.)/g, '$1').trim();
+  if (deviceName && deviceName !== this.systemPlayerName()) {
+    this.config.set('device_name', deviceName);
+  }
 };
 
 // Volumio copies the shipped config.json into /data/configuration only when no
@@ -452,14 +460,34 @@ SoloistConnect.prototype.bringBackSpotify = function () {
       .fail((e) => this.logger.error('SoloistConnect: cannot turn on ' + name + ' again: ' + e)));
 };
 
-// The name Spotify shows is the player's own, from System settings.
-SoloistConnect.prototype.playerName = function () {
-  return this.commandRouter.sharedVars.get('system.name') || 'Volumio';
+// The player name from System settings. Empty falls back to Volumio.
+SoloistConnect.prototype.systemPlayerName = function () {
+  const vars = this.commandRouter && this.commandRouter.sharedVars;
+  return (vars && vars.get('system.name')) || 'Volumio';
 };
 
-// The daemon reads its name only at start.
+// A stored custom name, or empty when Spotify should follow the player.
+SoloistConnect.prototype.customDeviceName = function () {
+  return String(this.config.get('device_name') || '').trim();
+};
+
+// Empty, or the current player name, means follow System settings.
+SoloistConnect.prototype.storedDeviceName = function (raw) {
+  const name = String(raw == null ? '' : raw).trim();
+  if (!name || name === this.systemPlayerName()) return '';
+  return name;
+};
+
+// The name Spotify shows: a custom name when one is stored, otherwise the player.
+SoloistConnect.prototype.playerName = function () {
+  return this.customDeviceName() || this.systemPlayerName();
+};
+
+// The daemon reads its name only at start. A custom name stays until it is
+// changed or cleared; a System rename then leaves Soloist alone.
 SoloistConnect.prototype.onPlayerRenamed = function () {
   if (!this.isRunning || !this.hasApiKey()) return;
+  if (this.customDeviceName()) return;
   this.startDaemon()
     .then(() => this.connectWebSocket())
     .fail((e) => this.logger.error('SoloistConnect: restart after a rename failed: ' + e));
@@ -3781,6 +3809,7 @@ SoloistConnect.prototype.getUIConfig = function () {
 
       set('api_key', self.config.get('api_key') || '');
       set('retain_api_key', self.config.get('retain_api_key') === true);
+      set('device_name', self.playerName());
       set('initial_volume', self.config.get('initial_volume'));
       set('align_volume', self.config.get('align_volume') === true);
       set('cache_size_mb', self.config.get('cache_size_mb'));
@@ -3974,6 +4003,9 @@ SoloistConnect.prototype.validateSettings = function (data) {
       api_key: data.api_key === undefined
         ? (this.config.get('api_key') || '')
         : (data.api_key || '').trim(),
+      device_name: data.device_name === undefined
+        ? (this.config.get('device_name') || '')
+        : this.storedDeviceName(data.device_name),
       initial_volume: initialVolume.value,
       align_volume: this.postedOrStoredBool(
         data, 'align_volume', this.config.get('align_volume')
@@ -4040,6 +4072,7 @@ SoloistConnect.prototype.parseOptionalMs = function (raw, key, fallback, max) {
 // this process at runtime, so changing only those must not restart playback.
 const DAEMON_SETTINGS = [
   'api_key',
+  'device_name',
   'cache_size_mb',
   'cache_location',
   'buffer_ms',
@@ -4052,7 +4085,9 @@ const DAEMON_SETTINGS = [
 
 SoloistConnect.prototype.daemonSettingsChanged = function (values) {
   for (const key of DAEMON_SETTINGS) {
-    if (this.config.get(key) !== values[key]) return true;
+    const stored = key === 'device_name' ? (this.config.get(key) || '') : this.config.get(key);
+    const next = key === 'device_name' ? (values[key] || '') : values[key];
+    if (stored !== next) return true;
   }
   const alignNow = this.config.get('align_volume') === true;
   const alignNext = values.align_volume === true;
@@ -4071,6 +4106,7 @@ SoloistConnect.prototype.applyValidatedSettings = function (values, opts) {
   const isFirstKey = !this.hasApiKey() && !!values.api_key;
 
   this.config.set('api_key', values.api_key);
+  this.config.set('device_name', values.device_name);
   this.config.set('initial_volume', values.initial_volume);
   this.config.set('align_volume', values.align_volume);
   this.config.set('cache_size_mb', values.cache_size_mb);

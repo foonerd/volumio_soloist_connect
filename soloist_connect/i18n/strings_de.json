@@ -17,6 +17,8 @@
   "API_KEY_DOC": "Eigenen Schlüssel unter developer.spotify.com > Dashboard > Spotify Soloist API Key erzeugen. Für den Schlüssel ist ein Premium-Konto nötig. Geheim halten.",
   "RETAIN_API_KEY": "Token behalten, wenn das Plugin entfernt wird",
   "RETAIN_API_KEY_DOC": "API-Schlüssel und gekoppelte Spotify-Sitzung auf diesem Gerät behalten, wenn das Plugin deinstalliert wird, damit eine Neuinstallation weder Schlüssel noch Kopplung erneut verlangt. Ausschalten, um bei der Deinstallation alles zu löschen.",
+  "DEVICE_NAME": "Gerätename",
+  "DEVICE_NAME_DOC": "Der Name in der Geräteliste der Spotify-App. Er beginnt als Wiedergabename aus den Systemeinstellungen. Feld leeren, um diesen Namen wieder zu verwenden. Speichern startet Soloist neu.",
   "INITIAL_VOLUME": "Startlautstärke (0-100)",
   "INITIAL_VOLUME_DOC": "Connect-Lautstärke, wenn Soloist startet (0-100). Wird auf den Volumio-Regler gespiegelt. Ungenutzt, wenn Lautstärke beim Start angleichen an ist, außer als Rückfall, wenn Volumio keinen Mixer hat. Der Stream bleibt vollpegel, sofern Ausgangsabgleich nicht gesetzt ist.",
   "ALIGN_VOLUME": "Lautstärke beim Start angleichen",

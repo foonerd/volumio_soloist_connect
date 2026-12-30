@@ -17,6 +17,8 @@
   "API_KEY_DOC": "Creeu la vostra clau a developer.spotify.com > Dashboard > Spotify Soloist API Key. Cal un compte Premium per crear la clau. Mantingueu-la en secret.",
   "RETAIN_API_KEY": "Conserva el token si trec el connector",
   "RETAIN_API_KEY_DOC": "Conserva la clau API i la sessió de Spotify emparellada en aquest dispositiu després de desinstal·lar, perquè no calgui tornar a introduir la clau ni emparellar en reinstal·lar. Desactivat ho esborra tot en desinstal·lar.",
+  "DEVICE_NAME": "Nom del dispositiu",
+  "DEVICE_NAME_DOC": "El nom que es mostra a la llista de dispositius de l'aplicació Spotify. Comença amb el nom del reproductor de la configuració del sistema. Buida el camp per tornar a fer servir aquest nom. En desar es reinicia Soloist.",
   "INITIAL_VOLUME": "Volum inicial (0-100)",
   "INITIAL_VOLUME_DOC": "Volum Connect quan s'inicia Soloist (0-100). Es reflecteix al mesclador de Volumio. No s'usa si alinea el volum a l'inici està activat, excepte com a reserva si Volumio no té mesclador. Sense ajust de sortida, el flux es manté a amplitud plena.",
   "ALIGN_VOLUME": "Alinea el volum a l'inici",
