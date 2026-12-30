@@ -1,7 +1,6 @@
 # Spotify Soloist
 
-> **Cutting-edge, version 0.9.15.** The store package stays 0.9.1 until this build is accepted.
-> This package tracks the cutting-edge line. An accepted build is published to the Volumio plugin store as a separate process.
+> **Version 0.9.15.** Install from the Volumio plugin store: **Plugins → Music Services → Spotify Soloist Connect**.
 
 Turns a Volumio 4 device into a Spotify Connect endpoint using Spotify Soloist.
 
@@ -26,7 +25,7 @@ You also need the device to reach Spotify's CDN, because the Soloist binary is d
 
 ## Setup
 
-1. Install the plugin from the package supplied to you. An accepted build is published to the Volumio plugin store as a separate process and may lag this repository.
+1. Install the plugin from the Volumio plugin store: **Plugins → Music Services → Spotify Soloist Connect**.
 2. Turn the plugin on. Without a key, a window opens with two steps: open the [Spotify Soloist API Key](https://developer.spotify.com/dashboard/soloist) page and generate a key, then paste it (`spak_...`) and confirm.
 3. The window says when Soloist is ready. Open the Spotify app on the same network and pick the device: it has the name of your player.
 

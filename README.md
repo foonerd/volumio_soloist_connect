@@ -5,10 +5,9 @@ Build system and source for the **Spotify Soloist Connect** plugin for Volumio.
 The plugin turns a Raspberry Pi or x86 Volumio device into a Spotify Connect endpoint using [Spotify Soloist](https://developer.spotify.com/documentation/soloist), with audio leaving through `pcm.volumio`.
 There is no PulseAudio daemon and no PipeWire on the device.
 
-This repository holds the plugin: the Volumio 4 main line in `soloist_connect/`, and the best effort Volumio 3 build under `buster/`. The Pulse shim is developed and released in [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect). The plugin tree carries one published shim release, named in `soloist_connect/alsa-lib/RELEASE`. An accepted build is published to the Volumio plugin store as a separate process.
+This repository holds the plugin: the Volumio 4 main line in `soloist_connect/`, and the best effort Volumio 3 build under `buster/`. The Pulse shim is developed and released in [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect). The plugin tree carries one published shim release, named in `soloist_connect/alsa-lib/RELEASE`. The Volumio 4 plugin is in the Volumio plugin store.
 
-> **Cutting-edge, version 0.9.15.** The store package stays 0.9.1 until this build is accepted.
-> The store package, when published, is a separately accepted build. The latest GitHub release of this repository is still `v0.9.11`.
+> **Version 0.9.15.** Install from the Volumio plugin store: **Plugins → Music Services → Spotify Soloist Connect**. The latest GitHub release of this repository is still `v0.9.11`.
 
 > **Unofficial project.**
 > Not affiliated with, endorsed by or sponsored by Spotify AB.
@@ -107,11 +106,9 @@ Environment names stay `APULSE_*`. They are historical. See the shim repository'
 
 `volumio plugin install` must be run from the plugin tree (`soloist_connect/`), where `package.json` lives.
 
-### Store (accepted stable)
+### Store
 
 In Volumio: **Plugins → Music Services** → **Spotify Soloist Connect**.
-
-That package can lag this repository.
 
 ### Cutting edge - git
 
