@@ -7,7 +7,7 @@ There is no PulseAudio daemon and no PipeWire on the device.
 
 This repository holds the plugin: the Volumio 4 main line in `soloist_connect/`, and the best effort Volumio 3 build under `buster/`. The Pulse shim is developed and released in [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect). The plugin tree carries one published shim release, named in `soloist_connect/alsa-lib/RELEASE`. The Volumio 4 plugin is in the Volumio plugin store.
 
-> **Version 0.9.15.** Install from the Volumio plugin store: **Plugins → Music Services → Spotify Soloist Connect**.
+> **Version 0.9.16.** Install from the Volumio plugin store: **Plugins → Music Services → Spotify Soloist Connect**.
 
 > **Unofficial project.**
 > Not affiliated with, endorsed by or sponsored by Spotify AB.

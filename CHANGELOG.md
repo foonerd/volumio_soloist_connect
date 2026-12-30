@@ -2,6 +2,10 @@
 
 All notable changes to Spotify Soloist Connect are recorded here. The format follows Keep a Changelog; versions follow Semantic Versioning. From 0.9.3 each version is also assembled as a best effort Volumio 3 (buster) build, carrying the same version and the same changes; see `buster/README.md`.
 
+## [0.9.16] - 2026-12-30
+
+- **Advanced can set the name Spotify shows.** Device Name is the first Advanced field, above Output Buffer. The field shows the player name from System settings. A saved change is the name Spotify shows. Clearing the field uses the player name again.
+
 ## [0.9.15] - 2026-12-24
 
 - **An update no longer turns this plugin on when it was off.** An update of a disabled plugin left it enabled, and at the next start this plugin came up and turned off the Spotify plugin in use. The installer now disables it again.
