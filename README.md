@@ -7,7 +7,7 @@ There is no PulseAudio daemon and no PipeWire on the device.
 
 This repository holds the plugin: the Volumio 4 main line in `soloist_connect/`, and the best effort Volumio 3 build under `buster/`. The Soloist ALSA shim is developed and released in [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect). The plugin tree carries one published shim release, named in `soloist_connect/alsa-lib/RELEASE`. The Volumio 4 plugin is in the Volumio plugin store.
 
-> **Version 0.9.16.** Install from the Volumio plugin store: **Plugins → Music Services → Spotify Soloist Connect**.
+> **Version 0.9.17.** Install from the Volumio plugin store: **Plugins → Music Services → Spotify Soloist Connect**.
 
 > **Unofficial project.**
 > Not affiliated with, endorsed by or sponsored by Spotify AB.
@@ -26,12 +26,12 @@ The plugin therefore ships a purpose-driven `libpulse.so.0` and launches Soloist
 The library implements the 48 `pa_*` symbols Soloist `dlsym`s and writes FLOAT32 into `plug:volumio`, so Volumio's volume control, DSP and other AAMPP contributions all apply. The outer `plug:` converts; the shim does not pick S16/S32.
 The ABI list is in the shim repository: [`shim/ABI.txt`](https://github.com/foonerd/alsa_soloist_connect/blob/main/shim/ABI.txt).
 
-It is not [apulse](https://github.com/i-rinat/apulse) and not a Pulse server. Library version is **0.2.14**, release `shim-v0.2.14` of [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect). The plugin tree carries the release named in `soloist_connect/alsa-lib/RELEASE`, and `SOURCE_REVISION` is the git commit of that repository that produced each shipped `.so`.
+It is not [apulse](https://github.com/i-rinat/apulse) and not a Pulse server. Library version is **0.2.15**, release `shim-v0.2.15` of [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect). The plugin tree carries the release named in `soloist_connect/alsa-lib/RELEASE`, and `SOURCE_REVISION` is the git commit of that repository that produced each shipped `.so`.
 
 ```mermaid
 flowchart LR
     SpotifyApp["Spotify app"] -->|"Spotify Connect"| Soloist["soloist daemon"]
-    Soloist -->|"dlopen libpulse.so.0"| Shim["shim 0.2.14"]
+    Soloist -->|"dlopen libpulse.so.0"| Shim["shim 0.2.15"]
     Shim -->|"FLOAT32 writei"| Plug["plug:volumio"]
     Plug --> Switch["volumioswitch"]
     Switch --> Out["softvolume or plug"]

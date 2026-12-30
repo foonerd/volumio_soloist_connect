@@ -2,6 +2,10 @@
 
 All notable changes to Spotify Soloist Connect are recorded here. The format follows Keep a Changelog; versions follow Semantic Versioning. From 0.9.3 each version is also assembled as a best effort Volumio 3 (buster) build, carrying the same version and the same changes; see `buster/README.md`.
 
+## [0.9.17] - 2026-12-30
+
+- **The Soloist ALSA shim is 0.2.15.** Both zips carry the library of release `shim-v0.2.15` of [alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect). The full list of changes is in the [shim's changelog](https://github.com/foonerd/alsa_soloist_connect/blob/main/shim/CHANGELOG.md).
+
 ## [0.9.16] - 2026-12-30
 
 - **Advanced can set the name Spotify shows.** Device Name is the first Advanced field, above Output Buffer. The field shows the player name from System settings. A saved change is the name Spotify shows. Clearing the field uses the player name again.
