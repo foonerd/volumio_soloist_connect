@@ -7,7 +7,7 @@ There is no PulseAudio daemon and no PipeWire on the device.
 
 This repository holds the plugin: the Volumio 4 main line in `soloist_connect/`, and the best effort Volumio 3 build under `buster/`. The Pulse shim is developed and released in [foonerd/alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect). The plugin tree carries one published shim release, named in `soloist_connect/alsa-lib/RELEASE`. The Volumio 4 plugin is in the Volumio plugin store.
 
-> **Version 0.9.15.** Install from the Volumio plugin store: **Plugins → Music Services → Spotify Soloist Connect**. The latest GitHub release of this repository is still `v0.9.11`.
+> **Version 0.9.15.** Install from the Volumio plugin store: **Plugins → Music Services → Spotify Soloist Connect**.
 
 > **Unofficial project.**
 > Not affiliated with, endorsed by or sponsored by Spotify AB.
@@ -133,7 +133,7 @@ volumio plugin install
 
 If the zip is already in `/home/volumio`, skip `wget` and run `miniunzip` on that file. The archive unpacks to `volumio_soloist_connect-main/soloist_connect/`.
 
-The glibc packages named in `soloist_connect/volumio-plugin.json` are not committed. A store package built with the Volumio plugin SDK downloads them. A git clone or a GitHub zip of this tree does not contain `glibc/*.deb`. On Volumio 4, `setup-glibc.sh` unpacks those files; without them the sideload cannot complete.
+The glibc packages named in `soloist_connect/volumio-plugin.json` are not committed. A store package built with the Volumio plugin SDK downloads them. A git clone or a GitHub zip of this tree does not contain `glibc/*.deb`. On Volumio 4, `setup-glibc.sh` unpacks those files when they are present, and otherwise fetches them from the URLs and digests in the manifest.
 
 ### Replacing a previous git or zip install
 
@@ -188,7 +188,7 @@ A tag `v<version>` on `main` runs `release.yml`: the checks on Node 14 and Node 
 | `soloist_connect-<version>.zip` | Volumio 4, the main line, `soloist_connect/` as git holds it |
 | `soloist_connect-<version>-buster.zip` | Volumio 3, best effort, `soloist_connect/` with `buster/plugin/` laid over it; see [buster/README.md](buster/README.md) |
 
-Each zip is the plugin tree as committed and nothing else: no `node_modules`, no lockfile, no build metadata, and no `glibc/*.deb`. A player installs the dependencies itself through `volumio plugin install`, as it does for the git and zip paths above. The Volumio plugin SDK, when it builds a store package, downloads the glibc packages named in `volumio-plugin.json`; `scripts/package.sh` does not. `scripts/package.sh [bookworm|buster]` builds the same zip on a workstation from the committed tree. It refuses to build when the two `package.json` versions differ, and it refuses a tree that names the other target: the main zip may not say Volumio 3 or buster anywhere, the buster zip may not say Volumio 4 or bookworm. The store's own `submit` accepts only the submitting device's codename in `volumio_info.os`, so that separation is a store rule. The release is created as a draft; once the main-line zip has been through the device checks it is published by hand, as a pre-release or as the latest. Store submission is a separate process from a player, as before.
+Each zip is the plugin tree as committed and nothing else: no `node_modules`, no lockfile, no build metadata, and no `glibc/*.deb`. A player installs the dependencies itself through `volumio plugin install`, as it does for the git and zip paths above. The Volumio plugin SDK, when it builds a store package, downloads the glibc packages named in `volumio-plugin.json`; `scripts/package.sh` does not. On the player, `setup-glibc.sh` fetches those packages when the zip does not carry them. `scripts/package.sh [bookworm|buster]` builds the same zip on a workstation from the committed tree. It refuses to build when the two `package.json` versions differ, and it refuses a tree that names the other target: the main zip may not say Volumio 3 or buster anywhere, the buster zip may not say Volumio 4 or bookworm. The store's own `submit` accepts only the submitting device's codename in `volumio_info.os`, so that separation is a store rule. The release is created as a draft; once the main-line zip has been through the device checks it is published by hand, as a pre-release or as the latest. Store submission is a separate process from a player, as before.
 
 ## Architecture detection
 

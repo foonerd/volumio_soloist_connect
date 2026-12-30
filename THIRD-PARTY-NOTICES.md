@@ -58,7 +58,9 @@ and `libatomic1` into a private sysroot under `/data/soloist/sysroot`.
 Those packages are listed in `soloist_connect/volumio-plugin.json` with a
 `snapshot.debian.org` URL for each architecture. A store package built with
 the Volumio plugin SDK downloads them. They are not committed in this
-repository. The Volumio 3 build still downloads the same packages from the
+repository. When a git or GitHub zip install does not carry them,
+`setup-glibc.sh` fetches them from those URLs and checks the digests.
+The Volumio 3 build still downloads the same packages from the
 Debian archive at install time.
 The system glibc is not modified.
 glibc is LGPL-2.1-or-later; the other packages carry their own Debian terms.

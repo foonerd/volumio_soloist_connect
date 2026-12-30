@@ -101,8 +101,6 @@ volumio ALL=(ALL) NOPASSWD: /bin/bash /data/plugins/music_service/soloist_connec
 volumio ALL=(ALL) NOPASSWD: /usr/bin/bash /data/plugins/music_service/soloist_connect/download-soloist.sh
 volumio ALL=(ALL) NOPASSWD: /bin/bash /data/plugins/music_service/soloist_connect/setup-glibc.sh
 volumio ALL=(ALL) NOPASSWD: /usr/bin/bash /data/plugins/music_service/soloist_connect/setup-glibc.sh
-volumio ALL=(ALL) NOPASSWD: /bin/bash /data/plugins/music_service/soloist_connect/unpin-playback-device.sh
-volumio ALL=(ALL) NOPASSWD: /usr/bin/bash /data/plugins/music_service/soloist_connect/unpin-playback-device.sh
 EOF
 chmod 0440 "$SUDOERS_FILE"
 if ! visudo -c -f "$SUDOERS_FILE"; then
@@ -115,7 +113,7 @@ fi
 # ---------------------------------------------------------------------------
 # Download the Soloist binary from the official Spotify CDN
 # ---------------------------------------------------------------------------
-chmod +x "$PLUGIN_DIR/download-soloist.sh" "$PLUGIN_DIR/setup-glibc.sh" "$PLUGIN_DIR/patch-soloist.sh" "$PLUGIN_DIR/detect-arch.sh" "$PLUGIN_DIR/unpin-playback-device.sh" "$PLUGIN_DIR/cache-location.sh"
+chmod +x "$PLUGIN_DIR/download-soloist.sh" "$PLUGIN_DIR/setup-glibc.sh" "$PLUGIN_DIR/patch-soloist.sh" "$PLUGIN_DIR/detect-arch.sh" "$PLUGIN_DIR/cache-location.sh"
 bash "$PLUGIN_DIR/download-soloist.sh"
 
 # Soloist builds require a recent glibc; sideload one if the system's is too old

@@ -44,12 +44,36 @@ if [ -d "$SYSROOT" ] && ! have_loader; then
   rm -rf "$SYSROOT"
 fi
 
+# A store package carries glibc/*.deb for this architecture. A git clone or
+# a GitHub zip does not: those files are named in volumio-plugin.json and
+# fetched here, then checked against the digest in that manifest.
+fetch_deb() {
+  local PKG=$1
+  local DEB="$HERE/glibc/$PKG.deb"
+  local URL SHA GOT
+  if [ -f "$DEB" ]; then
+    return 0
+  fi
+  mkdir -p "$HERE/glibc"
+  URL=$(node -p "const b=require('$HERE/volumio-plugin.json').system.binaries.find(x=>x.path==='glibc/$PKG.deb'); b.url['$ARCH']")
+  SHA=$(node -p "const b=require('$HERE/volumio-plugin.json').system.binaries.find(x=>x.path==='glibc/$PKG.deb'); b.sha256['$ARCH']")
+  echo "Fetching $PKG for $ARCH..."
+  curl -fsSL --retry 3 -o "$DEB" "$URL"
+  GOT=$(sha256sum "$DEB" | awk '{print $1}')
+  if [ "$GOT" != "$SHA" ]; then
+    echo "ERROR: $PKG.deb sha256 $GOT, manifest says $SHA" >&2
+    rm -f "$DEB"
+    exit 1
+  fi
+}
+
 if [ -d "$SYSROOT" ] && have_loader; then
   echo "Sysroot already has $ARCH glibc ($LOADER_NAME)."
 else
   echo "System glibc is $CUR; unpacking the $ARCH glibc of Debian trixie..."
   mkdir -p "$SYSROOT"
   for PKG in libc6 libgcc-s1 libstdc++6 libatomic1; do
+    fetch_deb "$PKG"
     dpkg-deb -x "$HERE/glibc/$PKG.deb" "$SYSROOT"
   done
 fi
