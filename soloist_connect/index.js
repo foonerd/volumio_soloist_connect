@@ -1597,7 +1597,11 @@ SoloistConnect.prototype.updateActive = function (msg) {
     this.inactiveHoldTimer = null;
     this.active = false;
     this.resetVolumeAlign();
+    const held = this.volatileSet;
     this.unsetVolatile();
+    // The session left and nobody chose another source here. A play that
+    // comes after this is no leftover: it waits for is_active as any other.
+    if (held) this.pendingYieldAt = 0;
   };
   if (holdMs <= 0) {
     yieldNow();
@@ -2080,6 +2084,11 @@ SoloistConnect.prototype.claimDeferredPlay = function (msg) {
     this.claimDeferredAt = 0;
     return;
   }
+  // Back before the hold ran out: the card was never given up.
+  if (this.state.status === 'play') {
+    this.claimDeferredAt = 0;
+    return;
+  }
   this.logger.info('SoloistConnect: claiming deferred play: is_active=true');
   this.setStatus('playing');
 };
@@ -2119,6 +2128,10 @@ SoloistConnect.prototype.setStatus = function (soloistStatus) {
       this.clearAlsaYield();
       this.clearQueueStartTimer();
     } else this.takeOverPlayback();
+  } else if (soloistStatus === 'playing' && !this.queueMode && !this.deviceActive) {
+    // Still ours while the hold runs. It may run out before is_active says
+    // that this play is a return, and the play has to be known then.
+    this.claimDeferredAt = Date.now();
   }
   this.state.status = mapped;
   this.syncSeekTimer();

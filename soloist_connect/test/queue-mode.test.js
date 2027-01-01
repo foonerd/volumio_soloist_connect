@@ -2086,6 +2086,90 @@ async function main() {
       p.clearInactiveHold();
     }
 
+    // To the phone and back. The card is held for two seconds after the
+    // session left and given up then. Soloist says "playing" first and that
+    // this speaker is the active one 0.35 s later, and either of the two may
+    // fall on either side of that moment.
+    const awayAndBack = function (steps) {
+      const p = claimPlugin({ inactive_hold_ms: 2000 });
+      const realSetTimeout = global.setTimeout;
+      let holdRunsOut = null;
+      p.active = true;
+      p.volatileSet = true;
+      p.state.status = 'play';
+      p.state.uri = OURS;
+      p.context.coreCommand.stateMachine.setVolatile({
+        service: 'soloist_connect',
+        callback: p.unsetVolatile.bind(p),
+      });
+      logs.length = 0;
+      global.setTimeout = function (fn) {
+        holdRunsOut = fn;
+        return realSetTimeout(function () {}, 0);
+      };
+      p.handleEvent({ type: 'device_changed', is_active: false });
+      global.setTimeout = realSetTimeout;
+      p.handleEvent(evt('playing', OURS, 1000, 'spotify:album:x', item, false));
+      for (const step of steps) {
+        if (step === 'hold runs out') holdRunsOut();
+        if (step === 'playing') {
+          p.handleEvent({ type: 'playback_changed', status: 'idle' });
+          p.handleEvent({ type: 'playback_changed', status: 'buffering' });
+          p.handleEvent({ type: 'playback_changed', status: 'playing' });
+        }
+        if (step === 'active') {
+          check('back from the phone: nothing is claimed before the speaker is active',
+            p.takeovers === 0);
+          p.handleEvent({ type: 'device_changed', is_active: true });
+        }
+      }
+      return p;
+    };
+
+    {
+      const p = awayAndBack(['hold runs out', 'playing', 'active']);
+      check('back just after the card was given up: the play is claimed',
+        p.takeovers === 1 && p.state.status === 'play' && p.claimDeferredAt === 0);
+    }
+
+    {
+      const p = awayAndBack(['playing', 'hold runs out', 'active']);
+      check('the card is given up while coming back: the play is claimed',
+        p.takeovers === 1 && p.state.status === 'play' && p.claimDeferredAt === 0);
+    }
+
+    {
+      const p = awayAndBack(['playing', 'active']);
+      check('back before the card is given up: it was never let go of',
+        p.takeovers === 0 && p.volatileSet === true && p.state.status === 'play' &&
+        p.claimDeferredAt === 0 && logs.indexOf('yield requested') === -1,
+        logs.join(' | '));
+      check('back before the card is given up: nothing is said of a claim',
+        !logs.some((l) => l.indexOf('claiming deferred play') !== -1), logs.join(' | '));
+    }
+
+    {
+      const p = awayAndBack(['hold runs out']);
+      p.handleEvent(evt('playing', OURS, 5000, 'spotify:album:x', item, false));
+      check('the phone plays on: nothing is claimed',
+        p.takeovers === 0 && p.volatileSet === false && p.state.status === 'pause');
+      p.clearInactiveHold();
+    }
+
+    {
+      // Another source was chosen in Volumio while this speaker is the
+      // active one: the play still on its way is leftover.
+      const p = claimPlugin();
+      p.volatileSet = true;
+      p.stop();
+      p.volatileSet = false;
+      p.state.status = 'pause';
+      p.handleEvent(evt('playing', OURS, 1000, 'spotify:album:x', item, true));
+      p.handleEvent({ type: 'device_changed', is_active: true });
+      check('another source was chosen: leftover play is not claimed',
+        p.takeovers === 0 && p.claimDeferredAt === 0 && p.state.status === 'pause');
+    }
+
     {
       const p = claimPlugin();
       p.handleEvent(evt('playing', OURS, 1000, 'spotify:album:x', item, false));
