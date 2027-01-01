@@ -1,11 +1,11 @@
 {
   "id": "soloist_connect",
-  "version": "0.9.17",
+  "version": "0.9.18",
   "type": "music_service",
   "function": "spotify-connect",
   "title": "Spotify Soloist Connect",
-  "description": "Turns Volumio 4 into a Spotify Connect device using Spotify Soloist. Audio goes through pcm.volumio via an in-tree Soloist ALSA shim (0.2.15), with no PulseAudio or PipeWire. Requires your own Soloist token from the Spotify for Developers dashboard. Unofficial and not affiliated with Spotify AB. The Soloist binary is downloaded from Spotify at install time and is not bundled.",
-  "changelog": "0.9.17: The Soloist ALSA shim is 0.2.15.",
+  "description": "Turns Volumio 4 into a Spotify Connect device using Spotify Soloist. Audio goes through pcm.volumio via an in-tree Soloist ALSA shim (0.2.16), with no PulseAudio or PipeWire. Requires your own Soloist token from the Spotify for Developers dashboard. Unofficial and not affiliated with Spotify AB. The Soloist binary is downloaded from Spotify at install time and is not bundled.",
+  "changelog": "0.9.18: The Soloist ALSA shim is 0.2.16.",
   "icon": "fa-spotify",
   "engines": {
     "volumio": ">=4.0.0 <5.0.0",

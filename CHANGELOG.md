@@ -2,6 +2,11 @@
 
 All notable changes to Spotify Soloist Connect are recorded here. The format follows Keep a Changelog; versions follow Semantic Versioning. From 0.9.3 each version is also assembled as a best effort Volumio 3 (buster) build, carrying the same version and the same changes; see `buster/README.md`.
 
+## [0.9.18] - 2027-01-01
+
+- **The Soloist ALSA shim is 0.2.16.** Both zips carry the library of release `shim-v0.2.16` of [alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect). The first open of the sound card after a start of Soloist no longer fails where PulseAudio's ALSA plug-ins are installed, as they are on Volumio 3. With verbose logging on, the log says why the card ran empty. The full list of changes is in the [shim's changelog](https://github.com/foonerd/alsa_soloist_connect/blob/main/shim/CHANGELOG.md).
+- **The guides name the question a manual install asks, and explain the new log lines.** Volumio asks whether to install a plugin that does not come from its store, and Enter alone means no.
+
 ## [0.9.17] - 2026-12-30
 
 - **The Soloist ALSA shim is 0.2.15.** Both zips carry the library of release `shim-v0.2.15` of [alsa_soloist_connect](https://github.com/foonerd/alsa_soloist_connect). The full list of changes is in the [shim's changelog](https://github.com/foonerd/alsa_soloist_connect/blob/main/shim/CHANGELOG.md).

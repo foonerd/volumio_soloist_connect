@@ -1,6 +1,6 @@
 # Spotify Soloist
 
-> **Version 0.9.17.** Install from the Volumio plugin store: **Plugins → Music Services → Spotify Soloist Connect**.
+> **Version 0.9.18.** Install from the Volumio plugin store: **Plugins → Music Services → Spotify Soloist Connect**.
 
 Turns a Volumio 4 device into a Spotify Connect endpoint using Spotify Soloist.
 
@@ -229,7 +229,7 @@ journalctl -u volumio -f | grep -i soloist
 Turn on **Verbose logging** first when investigating playback problems. Without it the audio shim is silent about what it does when ALSA reports a fault, and the log shows the symptom with nothing on either side of it. The startup line is always printed. It names the plugin, the shim, and which mode it is in:
 
 ```
-SoloistConnect: plugin=0.9.17 shim=0.2.15 rev=... userspace=armhf device=plug:volumio ... diag=1
+SoloistConnect: plugin=0.9.18 shim=0.2.16 rev=... userspace=armhf device=plug:volumio ... diag=1
 ```
 
 The journal on Volumio is held in memory and is destroyed by a reboot. Capture it before restarting:
@@ -248,6 +248,7 @@ Common cases:
 
 - **Nothing plays and the log shows exit code 10.** The Soloist build expired. Press the update button in the plugin settings. A successful update shows a 15 second reboot countdown.
 - **A Spotify row in a playlist does nothing, or the list jumps past it.** Queue playback is off by default. The row must be `soloist_connect`, not `spop`. Use **Convert playlist** on a saved list that still says `spop`. A paired session is required; if another device holds it the row is skipped unless remote play is on. If a conversion looks wrong, keep a copy of `/data/playlist/<name>` (URIs and titles, not an API key).
+- **The sound stops for a moment.** With **Verbose logging** on, the log says why the card ran empty. `pcm ran empty: the stream was paused and flushed` is normal after a pause, a skip or a change of player. `pcm ran empty: the client had written nothing more for it` means that Soloist had nothing more to play, for example at the end of a list or when the network is slow. `pcm underrun: the device ran empty while the library was feeding it` means that the player did not keep up: report that one.
 - **The device does not appear in the Spotify app.** Check that the API key was saved, that the daemon is running, and that the device and phone are on the same network segment.
 - **Another source will not start while Spotify is connected.** Should not happen from 0.4.0 onwards. If it does, `journalctl -u volumio -f | grep -i soloist` around the moment you switch will show whether the device was released.
 - **Install failed with "Soloist ALSA shim ... is not in the plugin package".** The package was built without the libraries for this architecture. Report it, including the architecture reported by `dpkg --print-architecture`.

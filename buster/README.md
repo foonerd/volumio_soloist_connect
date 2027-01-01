@@ -47,6 +47,8 @@ miniunzip /home/volumio/soloist_connect-<version>-buster.zip
 volumio plugin install
 ```
 
+Volumio then asks `Do you want to install this plugin anyway?`, as it does for every plugin that does not come from its store. Answer `y`: Enter alone means no, and nothing is installed.
+
 The player's helper installs the plugin's dependencies itself, as for any plugin folder. To update, uninstall from the Volumio UI first, then install the new zip the same way.
 
 ## Reporting
