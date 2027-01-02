@@ -1,11 +1,11 @@
-# Soloist ALSA shim 0.2.16 (Soloist → ALSA)
+# Soloist ALSA shim 0.2.17 (Soloist → ALSA)
 
 Purpose-driven `libpulse.so.0`. Soloist dlopens this name. The library
 implements the 48 `pa_*` symbols that binary looks up and writes FLOAT32
 into `plug:volumio`. The outer plug converts to the slave. It is not
 apulse and not a Pulse server.
 
-Library version is **0.2.16**. The source and the releases are in
+Library version is **0.2.17**. The source and the releases are in
 https://github.com/foonerd/alsa_soloist_connect. The payload here is one
 of those published releases, named in `RELEASE` next to this file.
 

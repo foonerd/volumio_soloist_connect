@@ -1,6 +1,6 @@
 {
   "name": "soloist_connect",
-  "version": "0.9.18",
+  "version": "0.9.19",
   "description": "Spotify Connect on Volumio 3 via Spotify Soloist, playing through pcm.volumio (ALSA, no Pulse). Best effort build.",
   "main": "index.js",
   "scripts": {
@@ -19,8 +19,8 @@
     "os": [
       "buster"
     ],
-    "details": "Best effort build for Volumio 3, offered as-is and tested by the community. Turns Volumio 3 into a Spotify Connect device using Spotify Soloist. Audio goes through pcm.volumio via an in-tree Soloist ALSA shim (0.2.16), with no PulseAudio or PipeWire. Requires your own Soloist API key from the Spotify for Developers dashboard. Unofficial and not affiliated with Spotify AB. The Soloist binary is downloaded from Spotify at install time and is not bundled. Installed from the GitHub release, not from the plugin store.",
-    "changelog": "0.9.18: The Soloist ALSA shim is 0.2.16."
+    "details": "Best effort build for Volumio 3, offered as-is and tested by the community. Turns Volumio 3 into a Spotify Connect device using Spotify Soloist. Audio goes through pcm.volumio via an in-tree Soloist ALSA shim (0.2.17), with no PulseAudio or PipeWire. Requires your own Soloist API key from the Spotify for Developers dashboard. Unofficial and not affiliated with Spotify AB. The Soloist binary is downloaded from Spotify at install time and is not bundled. Installed from the GitHub release, not from the plugin store.",
+    "changelog": "0.9.19: Coming back from another device quickly brings the sound back. The Soloist ALSA shim is 0.2.17."
   },
   "engines": {
     "node": ">=14 <20",
